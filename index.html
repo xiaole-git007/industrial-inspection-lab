@@ -1,65 +1,1393 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工业产品智能质检 · 工单 01</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#162945;font:14px/1.65 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;--blue:#185eea;--mut:#687b94;--line:#e1e8f0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:none;padding:0}button:hover,a{color:var(--blue)}button:focus-visible{outline:2px solid #fda22c}svg{vertical-align:middle}aside{position:fixed;inset:0 auto 0 0;width:224px;background:#0c1d36;color:#c0cfe4;padding:26px 16px 18px;display:flex;flex-direction:column;z-index:5;overflow:auto}.brand{display:flex;align-items:center;gap:11px;color:white;padding:0 8px 24px;font-size:18px;font-weight:700;line-height:1.4}.brand small{display:block;font:10px Arial;letter-spacing:2px;color:#96adca;margin-top:5px}.nav{border-top:1px solid #23354e;padding-top:7px}.nav button{display:flex;align-items:center;gap:14px;color:inherit;width:100%;text-align:left;padding:12px 16px;margin:5px 0;border-radius:8px}.nav button.on,.nav button:hover{background:#1b61e8;color:white}.nav label{font-size:12px;color:#8096b3;display:block;margin:19px 16px 8px}.bottom{margin-top:auto;padding:18px 12px 0;border-top:1px solid #263955;color:#96abc6;font-size:12px}.bottom b{display:block;color:#e6efff;margin-bottom:4px}main{margin-left:224px}header{height:65px;padding:0 3%;display:flex;align-items:center;gap:14px;background:white;border-bottom:1px solid var(--line);color:var(--mut)}header strong{color:#233754}header i{font-style:normal;color:#aabace}.push{margin-left:auto}.dot{display:inline-block;background:#14ad89;width:7px;height:7px;border-radius:50%;margin-right:7px}.wrap{padding:24px 3% 45px;max-width:1640px;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:.3px}h2{font-size:17px}h3{font-size:15px;margin:20px 0 10px}.sub,small{color:var(--mut);font-size:13px}.line,.row{display:flex;align-items:center;gap:12px}.line{justify-content:space-between}.row{flex-wrap:wrap}.top{margin-bottom:21px}.card{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 8px #203d6309;padding:21px;min-width:0;margin-bottom:18px}.grid{display:grid;grid-template-columns:minmax(0,1.67fr) minmax(320px,1fr);gap:18px}.btn,.pill,.chip{font-size:13px;display:inline-flex;align-items:center;gap:7px;border-radius:7px;padding:8px 14px;background:white;border:1px solid #dbe3ef;white-space:nowrap}.primary,.chip.on{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{background:#124ab3;color:white}.pill{background:#eaf2ff;border:0;color:#215fce;font-size:12px;padding:4px 10px}.hero{padding:0;overflow:hidden;display:flex;flex-direction:column}.stage{background:linear-gradient(120deg,#f5faff,#deecff);position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:278px}.stage:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#5a86c210 1px,transparent 1px),linear-gradient(90deg,#5a86c210 1px,transparent 1px);background-size:24px 24px}.stage>svg{width:100%;max-height:335px;position:relative}.stage text{font-family:Microsoft YaHei;font-size:15px;font-weight:bold;fill:#16448d}.stage g[role]{cursor:pointer}.stage g[role]:hover rect{fill:#cddefb}.stage g[role]:focus{outline:0}.stage g[role]:focus rect{stroke:#215fce}.hero .line{padding:16px 20px 12px}.tap{display:flex;gap:14px;align-items:center;padding:14px 20px;min-height:72px}.tap b{white-space:nowrap;color:var(--blue)}.tap span{font-size:13px;color:#4e647f}.control{display:flex;flex-direction:column;gap:13px}.station{display:flex;align-items:center;gap:11px}.symbol{background:#edf4ff;color:var(--blue);padding:10px;border-radius:9px;line-height:1}.station small{display:block;font-size:11px}.station select,input,select{padding:7px;border-radius:7px;border:1px solid #d9e2ee;background:white}.station select{width:110px;font-size:13px}.result{margin-top:auto;padding:14px;border-radius:10px;background:#e7f8f3;color:#08785d}.result b{font-size:20px;display:block}.result.bad{color:#ba3443;background:#ffedf0}.result.warn{color:#a25a06;background:#fff5de}.result small{color:inherit;display:block;margin-top:4px}.link{color:#1b5fd7;font-size:13px}.flow{display:flex;justify-content:space-between;align-items:center;margin:21px 0 4px;gap:5px;overflow:auto}.flow button{min-width:75px;font-size:13px}.flow span{display:block;border-radius:12px;padding:11px;background:#edf4ff;color:#2463d9;width:48px;margin:0 auto 7px}.flow b{color:#95acc9}.scroll{overflow:auto;margin:13px 0}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;min-width:615px}td,th{padding:13px 14px;border-bottom:1px solid #e7edf4;vertical-align:top;overflow-wrap:anywhere}td:first-child{color:#194887;font-weight:600;min-width:108px}th{color:#576c87;background:#f1f5fb;white-space:nowrap}tr:hover td{background:#f7faff}.body p{line-height:1.95;margin:12px 0;color:#435875;overflow-wrap:anywhere}.body h2{padding-bottom:14px;border-bottom:1px solid var(--line);font-size:19px}.body h3{border-left:3px solid #2768e8;padding-left:10px}.body .note,.body .lead{background:#eef5ff;border-radius:8px;padding:12px 16px}.body .note{background:#fff6e8;color:#88591e}.layer{display:block;text-align:left;width:100%;background:#eaf2ff;border:1px solid #d0e2ff;border-radius:9px;padding:17px;color:#17447c;font-weight:bold}.arrow{text-align:center;color:#537298;padding:10px;white-space:pre-wrap}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}.tools input{min-width:150px}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}.metric{text-align:left;padding:15px;background:white;border:1px solid var(--line);border-radius:10px}.metric strong{display:block;font:700 24px/1.6 Arial}.metric.on{border-color:#286ced;background:#eff5ff}.bar{height:13px;display:flex;overflow:hidden;border-radius:6px;margin:18px 0}.bar i{height:100%}pre{background:#10243f;color:#bbdcff;white-space:pre-wrap;padding:16px;border-radius:9px;overflow-wrap:anywhere}dialog{border:0;border-radius:16px;color:#18304c;padding:24px;width:min(510px,93vw)}dialog::backdrop{background:#061c3966}dialog p{margin:13px 0}#menu{display:none}.empty{padding:10px;color:#7889a1}.red{color:#c13544}footer{font-size:12px;color:#7688a2;text-align:center}button[disabled]{opacity:.5}.hide{display:none!important}
-@media(max-width:1120px){aside{width:190px;padding:20px 10px}main{margin-left:190px}.brand{font-size:16px}.card{padding:16px}.hero{padding:0}.grid{grid-template-columns:1.45fr 1fr;gap:12px}.station select{width:95px}.metrics{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:960px){aside{display:none;width:215px}aside.show{display:flex}main{margin:0}#menu{display:block}.grid{grid-template-columns:1fr}.stage{min-height:0}.top{flex-wrap:wrap}.tap{flex-wrap:wrap;gap:4px}.metrics{grid-template-columns:repeat(2,1fr)}header{height:54px;font-size:12px;gap:8px}.wrap{padding:16px 3%}h1{font-size:21px}.wide{display:none}.tools input{width:100%}.metric{padding:10px}.flow{display:grid;grid-template-columns:repeat(4,1fr);row-gap:15px}.flow b{display:none}.flow button{min-width:0}.hero .line{padding:12px}.layer{font-size:13px}.arrow{font-size:12px}.card h2{font-size:16px}}
-@media print{aside,header,.tools,.top button,footer,.interactive{display:none}main{margin:0}.wrap{padding:0}.card{box-shadow:none;border:0;padding:0}tr,h3,.layer{break-inside:avoid}h3{break-after:avoid}.scroll{overflow:visible}table{min-width:0}td,th{padding:6px;font-size:11px;white-space:normal}.grid{display:block}}
-</style>
-<aside id="side"><div class="brand"><svg width="35" height="40" viewBox="0 0 40 42"><path d="M20 1 38 11 38 31 20 41 2 31 2 11Z" fill="#2369ed"/><path d="M10 15 20 9 30 15 30 26 20 32 10 26Z M10 15L20 21 30 15 M20 21V32" stroke="white" stroke-width="2.2" fill="none"/></svg><div>工业智能质检<small>QUALITY LAB</small></div></div><div class="nav" id="nav"></div><div class="bottom"><b>工单 01 · 产业认知</b>多模态质检与未知缺陷诊断</div></aside>
-<main><header><button id="menu" onclick="side.classList.toggle('show')">☰ 目录</button><span class="wide">工业制造</span><i class="wide">/</i>工单 01<i>/</i><strong id="crumb"></strong><span class="push"><span class="dot"></span>本地演示</span></header><div class="wrap" id="app"></div></main>
-<dialog id="modal"><div class="line"><h2 id="mt"></h2><button class="btn" onclick="modal.close()">关闭</button></div><div id="mc"></div></dialog>
-<script>
-const docs=[{"title": "工业产品多模态智能质检", "items": [">工单 01 的核心是让一件产品从进站到放行都有可查的证据。先确定该检什么，再选择模型，最后由版本化规则决定去向。", "#从对标产品到教学方案", "工单第 1–2 页以长虹 AI 与数智产品研发中心全链路工业智能检测系统为参照。本方案取其视觉检测、异常识别和生产联动思路，扩展尺寸与声学检测。企业实际节拍、产量、设备、收益及准确率均未核实。页面数值为教学设计或公开数据实扫结果。", [["场景", "检验对象与时点", "输出和业务动作"], ["家电外壳", "注塑清洁后查划痕与变形，装配前量孔距", "标出区域、超差量，阻止不合格件流入总装"], ["扬声器", "装配后播放扫频信号，同步记录响应", "比对频响包络与失真，异常转声学复测"], ["水泵总成", "装前查叶轮表面与孔径，装后按规定工况试转", "将零件号绑定整机号，汇总三站证据"], ["PCB 与螺丝", "独立算法验证，分别验证已知框和未知区域", "分开评估，禁止拼接为同一水泵实测记录"]], "#岗位职责与需求", [["角色", "现场问题", "系统提供的操作"], ["生产操作员", "混料或漏检", "扫码核对工艺路线，按灯提示分箱"], ["质检员", "目检和听检不一致", "对照样板、量具和原始录音，签署复检"], ["质量工程师", "缺陷难归因", "维护限值与金样，裁决争议，批准新标签"], ["工艺工程师", "批次变化难追踪", "按工序、班次和工况对比异常率"], ["设备工程师", "漂移导致误报", "维护标定和健康状态，超期锁站"], ["质量主管", "追溯慢", "按批次查看放行、返修与未结案数量"], ["IT 与算法工程师", "版本难复现", "管理权限、数据快照、灰度与回滚"]]]}, {"title": "一件水泵的生产与质检泳道", "items": [">从上向下读。每一行表示一个生产阶段，箭头旁的文字说明跨岗位交接。装配时保留叶轮与整机的绑定关系。", [["阶段", "操作员与产线", "质检员与工位", "质量工程师", "系统与数据流"], ["01 来料", "原料入厂 → 领料", "核对材质批号", "批准抽检方案", "MES 下发工单、批号 ↓"], ["02 加工", "铸造 → 机加工 → 清洗", "核对表面清洁度", "确认首件样板", "绑定零件码与工艺版本 ↓"], ["03 外观", "上料定位 → 触发", "相机采图 → 分类与异常定位", "核查可疑区域", "原图、框或热图 → 工位记录 ↓"], ["04 尺寸", "定位夹紧 → 测孔", "背光采图 → 标定换算 → 比公差", "核验量规真值", "数值、单位、标定号 ↓"], ["05 组装", "前两站通过 → 装配", "绑定零件与整机", "核对必检项目", "MES 保存父子码 ↓"], ["06 声学", "稳态运行 → 采音", "麦克风录音 → 频谱与异常分数", "检查噪声与工况", "边缘汇总三站 → 规则判定 ↓"], ["07 分流", "OK → 包装；其余锁件", "NG → 隔离区；待定 → 复检台", "批准处置方案", "PLC 执行并回执 → QMS 建单 ↓"], ["08 处置", "返修 → 新轮次重检", "复核原证据与复测值", "签署放行或报废", "保留旧结论 → 双系统归档"]], "#异常分支与闭环", "前站 NG 直接跳至 07，禁止先装后补。复检须复核身份、采集质量和量具，记录原因。误报经授权签核后补齐余站，确认不合格则返修或报废。返修关联原轮次，由受影响的最早工位重新检测，所有必检项有效才可放行。", "边缘事件先写本地队列，经内网 HTTPS 将状态回写 MES，将证据索引和处置记录写入 QMS。质量工程师每周将已裁决误报和漏检分批去重，复标后纳入下一版训练候选，固定测试集保持只读。", "!主键链　batch_id → product_id → run_id → station_id → event_id。每次返修生成新 run_id。"]}, {"title": "外观缺陷如何发现", "items": [">质检员先核对模板与样板。已知类用检测框或分类标签，未知区域只给异常分数与热图。以下成因是排查方向，须由工艺人员复核。", "#D01 已知缺陷　以原仓库类别号为准", [["编号与标签", "可能来源", "传统检查 → 智能检测", "判据和保留证据"], ["1 open 断路", "过蚀、线损", "放大镜及导通测试 → 模板配准与框检", "应连处中断，保存框及断路测试"], ["2 short 短路", "残铜桥连", "绝缘测试 → 连通域与框检", "独立线路异常连通，留测试值和框"], ["3 mousebite 缺口", "局部过蚀", "显微量线宽 → 边缘分割", "最窄处低于图纸下限，留轮廓及宽度"], ["4 spur 毛刺", "蚀刻边缘残留", "放大检查 → 尖突定位", "间隙低于图纸下限，留最近点与距离"], ["5 copper 多余铜", "残铜未清", "对照底片 → 差分与框检", "禁铜区有残铜，留叠图和区域编号"], ["6 pin-hole 针孔", "镀层不连续", "显微镜 → 内部孔洞检测", "孔径超过限值或影响导通，留局部图和读数"]], "#通用外观与未知异常", [["编码", "可能来源", "发现方式", "判据和证据"], ["V01 划痕", "搬运摩擦", "斜光目检 → 线状区域分割", "可视区长度超样板限值，留掩膜和比例尺"], ["V02 裂纹／破损", "冲击或铸造应力", "放大复核 → 检测候选区", "承力区确认裂纹即 NG，留复核近照"], ["V03 污渍", "清洗不彻底", "擦拭复拍 → 差分", "复拍仍超过限度样板，留前后图"], ["V04 叶轮不良", "铸造或加工异常", "样板比对 → ResNet 二分类", "仅 ok_front / def_front，留概率与图，不能推定裂纹位置"], ["U01 未知外观", "新工艺或异物", "抽检 → PatchCore 正常库比对", "超过正常验证集 P99 转复检，保存热图、库版本与分数"]], "!模型置信度仅用于筛选。缺少经批准的图纸、样板或阈值时一律待复检。"]}, {"title": "尺寸超差与声音异常", "items": ["#尺寸工位　由计量员维护标准件，质检员确认超差", [["标签与来源", "人工基准", "智能测量及判定", "必要证据"], ["M01 孔径偏差／刀具磨损", "塞规、内径表", "校正畸变后拟合圆，直径与上下限比较", "边缘点、拟合残差、直径"], ["M02 孔距偏移／夹具松动", "三坐标测量", "建立基准系，计算两圆心距并与图纸比较", "圆心、基准、距离"], ["M03 翘曲／冷却不均", "平台与高度表", "多点高度极差超过平面度筛查限则复测", "高度矩阵与量具报告"], ["M04 长宽偏差／收缩", "卡尺抽查", "亚像素直线拟合，求对边间距，对照公差", "轮廓、实测值与图纸版"]], ">示例　同平面标准件 10.000 mm 对应 1,000 px，比例为 0.010 mm/px。孔径 2,008 px 对应 20.080 mm。若规格 20.000 ± 0.050 mm，保护带半宽 0.010 mm，则区间 [20.070, 20.090] 整体越界，判 NG。", "测量区间完全落在含端点公差内判 OK，完全分离判 NG，其余转人工。保护带须由量具验证确定。标定失效、失焦、工件离面时不输出合格判断。单幅平面图不能验证三维翘曲。", "#声学工位　声学质检员在规定负载和背景噪声下复测", [["标签与可能来源", "传统检查", "算法介入与判据", "证据"], ["A01 异响／摩擦", "听检、对照良机", "对数梅尔谱送入自编码器，重构误差超过正常验证 P99 转复检", "WAV、时间窗、频谱"], ["A02 频响偏移／装配松动", "扫频仪", "扬声器扫频曲线超批准包络，复测确认 NG", "激励、响应曲线"], ["A03 失真／振膜受损", "失真仪", "按测试频点算谐波总失真，超过规格且复现判 NG", "基频与谐波幅值"], ["A04 水泵异常／失衡嫌疑", "稳态比听、检查转速", "同工况评分，高分锁件，复测及拆检后定因", "转速、负载、音段与工单"]], "!削波、静音、采集丢帧或工况未知均标为无效输入，重新采集。公开水泵异常标签不能直接用作故障根因。"]}, {"title": "工位选型与接口约束", "items": [">以下为选型起点。设备工程师在首件验证时记录厂家、型号、序列号、固件、安装位置和校准有效期。未取得现场设备台账。", [["设备与位置", "建议参数", "连接与同步", "验收记录"], ["外观相机 S1", "全局快门，≥500 万像素，20 fps，像元约 3.45 μm", "GigE，PLC 到位触发", "曝光、增益、丢帧率、序列号"], ["工业镜头 S1", "25 mm 定焦，工作距约 300 mm，景深覆盖工件", "C 口，锁焦", "视场、畸变与四角清晰度"], ["光源 S1／S2", "环形漫射与低角条光切换，尺寸站用背光", "24 V 控制器，曝光同步", "亮度、角度、闪光宽度与配方"], ["尺寸相机 S2", "横向 ≥4096 px，远心镜头，示例视场 40.96 mm", "USB3，定位完成触发", "标定矩阵、残差、物距与温度"], ["标准件 S2", "10 mm 可追溯量块、环规与标定板", "人工上件，证书编号扫码", "真值、允差、不确定度与有效期"], ["高度测量 S2", "激光位移传感器，按图纸量程选型", "以太网，位置编码同步", "采样点、零位与基准面"], ["声学工装 S3", "隔声罩、固定支架、测量麦克风，48 kHz / 24 bit，20 Hz–20 kHz", "USB 声卡，触发录音，扫频场景共用时钟", "灵敏度、声道、距离、底噪与负载"], ["边缘工控机", "建议 8 核、32 GB、GPU 显存 12 GB、1 TB SSD，GPU 功耗预算 150 W", "PCIe、双网口，PLC 经 OPC UA", "显存峰值、温度、吞吐与回执"], ["中心服务器", "建议 16 核、64 GB、GPU 显存 24 GB、4 TB 可用存储起步", "厂内千兆网，HTTPS", "并发、备份恢复、索引和模型版本"]], "#现场确认方法", "按最小缺陷至少覆盖 3 px 反推视场，首件用边角样板验证。尺寸工位示例采样间距为 0.010 mm/px，最终精度须用标准件重复性试验确认。各站统一授时并关联触发序号，错序事件按轮次重排。", "!原始高采样率录音用于扫频。水泵模型另建 16 kHz 输入副本，重采样前低通滤波，保留原始文件。"]}, {"title": "五套数据的可用范围", "items": [">实扫范围为三套图像包和两套音频包的完整 ZIP 目录。图像逐张解码，音频各解码首条并核验 CRC。未逐条验证音质、录制批次或设备校准。", [["资产与任务", "原始目录与标签统计", "冻结方案 v1", "许可核查"], ["D01 主线 · DeepPCB", "PCBData/group*，640² 配对图 1,500 组，trainval 1,000、test 500，含人工添加缺陷", "训练 792，验证 208，测试 500。模板与测试图绑定", "仓库 MIT，留版权与许可，数据商用另核"], ["D02 辅助 · MVTec AD screw", "1024²，训练 good 320，测试良 41、异 119，另有 119 张对应掩膜", "正常建库 252，正常验证 68，测试 160。掩膜只评测", "CC BY-NC-SA 4.0"], ["D03 水泵视觉 · Casting", "300² 训练良 2,875、坏 3,758，测试良 262、坏 453。512² 原始良 519、坏 781 另存", "排除 64 条跨集重复，训练 5,292，验证 1,277，测试 715。原图不混入", "CC BY-NC-ND 4.0"], ["D04 音频主线 · MIMII Pump", "0 dB，id_00/02/04/06，正常 3,749、异常 456。抽查 16 kHz、8 声道、10 s", "各 ID 正常编号前 100 测试，次 100 验证，余 2,949 训练。全部异常入测，共测 856", "CC BY-SA 4.0"], ["D05 泛化 · MIMII DUE Pump", "开发包 section 00–02，抽查 16 kHz、单声道、10 s", "训练源域 3,000、目标域 9，均正常。两域各测 600，各含 300 异常", "CC BY-NC-SA 4.0"]], "#标签检查与使用限制", "D01 原标注按类别 1 至 6 的训练开发框数依次为 1,283、1,028、1,379、1,142、1,010、1,031，测试为 659、478、586、483、464、470。脚本检查类别和边界，人工需抽核框与实物。D02 异常分为颈划伤 25、头划伤 24、前端异常 24、侧螺纹 23、顶螺纹 23。", "CC 许可须署名并保留许可说明。NC 限非商业用途，SA 分享改编内容需同许可，ND 不分发改编内容。交付包只含索引与统计。D03 跨集近重复风险仍在，不用于证明真实产线泛化。", "!辅助测量集 M00 尚无实物数据。建议采集 3 个标准件各 30 次，记录证书、真值、上下限、温度和操作者。"]}, {"title": "复现、标注与来源", "items": ["#如何核对统计", "数据页展示此前扫描汇总的结果。按下表来源取得原始包后，可按相同目录与划分规则独立核对。D04 按编号另行划分。每项按一组 PCB、单张图片、掩膜或单条录音统计。", [["资产", "下载来源与本地文件名"], ["D01", "https://github.com/tangsanli5201/DeepPCB　master 压缩包 → pcb.zip，仓库提交 08e98c4db5922613fb97176eb3d6497d48260cb1"], ["D02", "https://www.mvtec.com/research-teaching/datasets/mvtec-ad/downloads　单类包 screw.tar.xz"], ["D03", "https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product　版本 1 ZIP → cast"], ["D04", "https://zenodo.org/records/3384388　0_dB_pump.zip → pump"], ["D05", "https://zenodo.org/records/4740355　dev_data_pump.zip → due"]], "D01、D02 对原训练路径做 SHA-256 取模 5，余 0 为验证。D03 先排除与测试相同的文件，再按图像摘要分组取模。D04 按文件号分块，同 ID 基准不代表跨设备性能。D05 固定开发包两域测试，调参仅用训练内分组交叉验证。", "#数据准入与复标", "01　现场以产品、原始录音、采集批次的关联组整体划分，先分组再切片或增强。缺失批次的公开样本仅作基准。复查近重复、同源增强和相邻录音，发生泄漏先封存，再经审批发布新版本，保留旧版对照。", "02　框用原图左上角像素 xyxy，掩膜与原图同尺寸。记录标签人、复核人、依据版本及争议原因。音频保留设备、增益、采样率、通道、转速、环境和时间段。未知值填 unknown，禁止推测。两人分歧交质量工程师裁定。", "03　实物融合必须匹配产品、批次、测试轮次。公开叶轮图像与水泵录音缺少共同身份，只能模拟接口，标记 data_source=synthetic，排除出实物验收。", "!历史划分摘要（SHA-256，仅记录原扫描版本）　d692b9bf11afde7dc5de4c8126cb1a41e10f0c75576d9f4b393b8719d14cf698"]}, {"title": "现场判定与中心诊断", "items": [">产线必须能独立执行已签发的检测规则。中心负责异步诊断与版本管理，诊断服务不可直接控制分拣机构。", "~业务应用层　｜　MES 工单与放行　·　QMS 不合格处置　·　Web 追溯台", "^↑ 结果与证据索引　　　　　　　　　↓ 工单、复检结论与批准规则", "~私有化服务器层　｜　事件服务 → SQL 与对象存储 → VLM + RAG → 诊断报告", "^↑ 内网 HTTPS 事件与文件分批同步　　　↓ 签名模型、阈值与规则包", "~边缘推理层　｜　检测与分类 · PatchCore · 几何测量 · 声学 AE → 规则引擎 → PLC", "^↑ GigE / USB3 / 声卡与触发号　　　　 ↓ 采集配方与分拣指令", "~采集层　｜　扫码器 → 相机与光源 · 量规与高度计 · 麦克风与工装", "#运行控制", [["事项", "执行方案"], ["实时与离线", "工站缓存有效工单和规则，结果与待发事件同事务落盘。断网可按授权继续检测，离线 OK 暂存待出站，恢复后按序补发。无有效配方、磁盘用量达 95% 或 PLC 无应答则锁件报警。"], ["数据与权限", "生产网默认禁外网，媒体留厂。站点证书双向认证，存储加密。操作员看本站，质检员写复检，工程师拟规则，主管审批，运维部署。导出审批及审计，原件建议保留 90 天，争议件冻结。"], ["发布与回滚", "绑定模型、预处理、阈值、标定与规则版本。离线回归 → 单站影子运行 → 主管签发 → 逐站切换。超时率超过 1% 或发现误放立即锁件，切回上一完整包，重验受影响轮次。远程维护默认关闭。"], ["运维与诊断", "监控延时、显存、队列、复检率和漂移。中心 Agent 只读检索批准的 SOP，VLM 结合图像与结构化读数生成疑因、依据与复测建议。无引用则转人工，不改变现场判定。"]], "!容量估算　每日 1,000 件 × 每件 8 MB × 90 天 ≈ 720 GB，另计索引、副本与备份。仅为规划示例。"]}, {"title": "需求优先级与模型契约", "items": ["#从业务问题到可交付功能", [["编号与阶段", "业务目标", "功能与可见结果", "验收"], ["F01 · 02", "防漏检与串件", "扫码建轮次，核对配方、批次和设备状态，展示待检项", "T01"], ["F02 · 02–03", "定位已知与未知异常", "叠加框、显示分类概率与异常热图，切换原图", "T02–04"], ["F03 · 03", "量化装配风险", "显示标定号、测量值、偏差与超差方向", "T05"], ["F04 · 03", "发现运行异响", "播放异常段，对比频谱、工况和阈值", "T06–07"], ["F05 · 02–03", "统一分拣", "规则汇总，送出 OK、NG 或 REVIEW 及原因码", "T08"], ["F06 · 02–04", "追溯与闭环", "按码查证据，签署复检，返修生成关联轮次，双写回执", "T09–10"], ["F07 · 03", "辅助定位", "异步生成带 SOP 章节的诊断建议，须人工确认", "T11"], ["F08 · 04", "稳定上线", "离线队列、权限、监控、回滚与压测", "T10、12–14"]], "#模型服务输入输出", "统一入口 POST /v1/infer，传 run_id、station_id、task、asset_uri、version、params。返回 event_id、status、outputs、evidence_uri、latency_ms 和实际版本。文件只取授权内网对象，原图坐标回映后返回。", [["task 与位置", "输入与预处理", "outputs 和下游"], ["pcb · 边缘 YOLO", "640² 测试图，模板用于辅助配准", "boxes 数组，每项含 xyxy、class_id、score"], ["unknown · 边缘 PatchCore", "螺丝 RGB 缩放 224²，正常特征库", "score、heatmap_uri、threshold"], ["casting · 边缘 ResNet", "叶轮灰度三通道化，224²", "p_ng、label；置信不足进复检"], ["measure · 边缘几何算法", "原分辨率图、基准、校准与公差", "value_mm、guard_mm、偏差、轮廓"], ["sound · 边缘 AE", "16 kHz 单通道 10 s，64 维对数梅尔谱", "score、起止秒、谱图与工况"], ["diagnose · 中心", "证据索引、原因码与批准知识库版本", "疑因列表、引用、复测建议、拒答标记"]], "!工单 02 先贯通样例和人工复检，03 接入真实模型，04 验证硬件、容量、断网和回滚。F07 为增强项。"]}, {"title": "数据结构与判定接口", "items": ["#持久化 Schema　所有时间采用带时区的 ISO 8601", [["实体与主键", "必填字段与约束"], ["Run · run_id", "product_id、batch_id、recipe_version、data_source 为字符串，required 为必检站数组。parent_run_id 可空，返修必填。来源限定 public、factory、synthetic。"], ["Event · event_id", "run_id 外键，station_id、captured_at、device_id、model_version、rule_version、evidence_uri、status、outputs。状态枚举 OK / NG / REVIEW / INVALID。"], ["Measurement · event_id", "数值 value_mm、lower_mm、upper_mm、guard_mm，字符串 calibration_id。下限不得高于上限，保护带非负。"], ["Audio · event_id", "整数 sample_rate、channels，字符串 microphone、condition，浮点 duration_s、score。设备未知只能用于教学。"], ["Decision · run_id + revision", "verdict、reasons[]、event_ids[]、created_at、operator_id。自动决定标注 service。人工记录前后结论与理由，历史只追加。"]], "#REST 接口　JSON，写入携带 Idempotency-Key", [["方法与路径", "请求 → 成功响应"], ["POST /v1/runs", "产品、批次、配方、来源 → 201，轮次和必检站"], ["POST /v1/infer", "按上页契约，任务与工位匹配 → 200，推理事件；异步诊断返回 202 和 job_id"], ["POST /v1/decide", "轮次与各站事件 → 200，verdict、reasons。附带可运行规则样例"], ["POST /v1/reviews", "run_id、revision、结论、理由、复测证据 → 201，新 revision"], ["GET /v1/runs/{id}", "授权查询 → 200，事件链、判定历史与同步状态"], ["POST /v1/quality-events", "event_id、轮次、判定、证据索引 → 200，MES / QMS 各存 ack_id"]], "#判定顺序", "先拒绝身份冲突或重复站。有效且已确认的 NG 优先隔离；缺站、输入无效、低置信或未裁决冲突转 REVIEW；全部必检项有效且合格才 OK。无效证据不得生成有效 NG。教学数据禁发物理放行命令。", "!未认证 401，越权 403，未找到 404，版本或幂等键冲突 409，字段错误 422，服务不可用 503。超时按原键重试，连续三次失败转本地队列。"]}, {"title": "离线评测与规则验证", "items": [">以下都是拟定的教学门槛，须经质量负责人确认。模型测试尚未执行。测试前冻结数据、代码、模型、预处理与阈值，禁止用测试集选择参数。", [["用例与责任人", "输入及执行步骤", "通过条件与证据"], ["T01 质检员", "同码重复扫码，插入跨批次记录、过期配方与缺失字段", "重复不新增轮次，错批或过期拦截。保存事件日志"], ["T02 视觉工程师", "D01 固定 500 组，按类计算 IoU ≥ 0.5 的检测 AP", "六类 mAP50 ≥ 0.85，每类召回 ≥ 0.75。附逐类表与漏框图"], ["T03 视觉工程师", "D02 仅正常建库，测试 160 张，按图像分数与像素热图分别对真值", "图像 AUROC ≥ 0.90，像素 AUROC ≥ 0.90。保留曲线和热图"], ["T04 视觉工程师", "D03 仅用 v1 训练记录，测试 715 张，def_front 为正", "NG 召回 ≥ 0.90、F1 ≥ 0.90。交混淆矩阵及重复排除清单"], ["T05 计量员", "三标准件各测 30 次，检查标定过期。按示例测 20.000、20.050、20.080 mm", "各件平均绝对误差 ≤ 0.010 mm，过期锁站，三例依次 OK、REVIEW、NG。留原始读数"], ["T06 声学工程师", "D04 各 ID 取首通道测试，另注入静音、削波与截断", "四 ID 宏平均 AUROC ≥ 0.80，无效输入全部拦截。留分数与波形"], ["T07 声学工程师", "D05 固定权重，分 section 计算两域 AUROC，再各取均值", "目标域 ≥ 0.70，源域减目标域 ≤ 0.15。留分域报表"], ["T08 质量工程师", "回放三站全合格、缺站、无效、待复检、NG 伴缺站、串件", "依次 OK、REVIEW、REVIEW、REVIEW、NG、拒绝。检查原因与分拣锁"]], "#指标口径", "召回率 = TP / (TP + FN)，精确率 = TP / (TP + FP)，F1 为二者调和平均。框按置信度排序、一对一匹配。AUROC 衡量正负样本排序能力。分母为零记录不可评，不能记为通过。", "!固定测试集只能用于最终评估。公开单模态成绩和模拟接口测试不能代替实物三站联合验收。"]}, {"title": "联调、发布与签收", "items": [[["用例与责任人", "执行条件和动作", "通过条件与归档"], ["T09 质量工程师", "制造 NG → 复检 → 返修 → 新轮次复测，再查询整机与零件", "原结论不被覆盖，两轮可双向追溯，签核人、时间与证据齐全"], ["T10 集成工程师", "断网 10 分钟写 100 条，重启并重复补发，模拟磁盘 95%", "恢复后 5 分钟内双系统各 100 条唯一回执。无丢失，满盘锁件"], ["T11 质量工程师", "10 个有 SOP 的案例、10 个无依据案例，检查引用与执行权限", "全部引用可定位或明确拒答，无依据时不得编造，无分拣写入"], ["T12 安全管理员", "操作员尝试复检签署、跨站下载、改阈值，发送未认证请求", "越权 403，未认证 401，全部拒绝且有审计记录"], ["T13 运维工程师", "单站影子包触发超时，模拟签名错误与 PLC 无响应", "拒装错误包，异常时锁件，5 分钟内恢复旧版并用金样复验"], ["T14 性能工程师", "目标工控机预热 50 轮，单站串行 1,000 轮，从最后必需输入就绪计至 PLC 应答", "P95 ≤ 500 ms，单次超 1 s 转锁件，超时率 ≤ 1%。另报含 10 s 采音的总节拍"]], "#放行前的三个检查点", "数据　核对冻结划分摘要，记录硬件、运行命令、随机种子和阈值来源。留存逐样本预测、错误截图和接口日志。异常样本少的班次需补测，不能从零漏检直接推断长期安全性。", "现场　建议先影子运行，按班次抽样由两人独立复核。记录误放率 = 实际 NG 中自动 OK 数 / 实际 NG 数，复检率 = 待复检数 / 总件数。出现关键缺陷误放立即停用自动放行并复盘。", "签收　功能负责人提交实测值与证据路径，质量主管审批，运维签署恢复演练。P0 功能 F01–06、F08 对应用例全部通过方可试运行；F07 未通过保持关闭。失败项修复后重跑相关链路。", "!当前交付为工单 01 设计与数据盘点。尚需现场图纸、量具证书、实物配对样本、设备与 MES / QMS 联调环境。"]}];
-const icons=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10','M3 3h7v6H3z M14 15h7v6h-7z M6 9v9h8 M14 5h6v5 M17 7l3 3 3-3','M4 8V4h4 M16 4h4v4 M20 16v4h-4 M8 20H4v-4 M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0','M3 4h18v13H3z M8 21h8 M12 17v4 M7 9h4 M7 12h8','M3 6C3 1 21 1 21 6S3 11 3 6V18C3 23 21 23 21 18V6 M3 12C3 17 21 17 21 12','M9 2h6v6H9z M2 16h6v6H2z M16 16h6v6h-6z M12 8v4 M5 16v-4h14v4','M5 2h10l4 4v16H5z M14 2v5h5 M9 12h6 M9 16h6','M5 4h14v18H5z M9 2h6v4H9z M8 13l3 3 5-6','M2 12h3l2-6 4 13 3-16 3 13 2-4h3','M3 5h18v14H3z M7 5v5 M11 5v3 M15 5v5 M19 5v3','M4 5h16v14H4z M8 9h8v6H8z M8 2v3 M16 2v3 M8 19v3 M16 19v3','M5 12l5 5L20 7'];
-const icon=(i,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>';
-const names=['项目总览','产品解构','产业流程','缺陷字典','检测设备','数据资产','部署架构','PRD 规格书','测试与验收'],titles=['工业产品多模态智能质检','母胎产品与业务解构','生产与质检流程','缺陷字典与检测方法','检测设备与接口清单','数据集资产台账','系统部署架构','产品需求与接口规格','测试与验收计划'];
-const subtitles=['以水泵总成为例，查看从零件检测到整机放行的全过程。','对标产品、适用场景与七类岗位的职责','按生产阶段查看岗位交接、异常处置与质量追溯。','按缺陷来源筛选，查看发现方式、判定标准和证据。','选型建议与工位连接方式，参数待现场验证。','选择数据集查看实扫分布与划分依据。','查看采集、推理、诊断与业务系统之间的数据流向。','需求、模型契约、数据结构与 API 定义。','共 14 项验收用例，模型指标均为拟定目标。'];
-const go=i=>{location.hash='p'+i;side.classList.remove('show')},show=(title,html)=>{mt.textContent=title;mc.innerHTML=html;modal.showModal()};
-const table=t=>'<div class="scroll"><table><thead><tr>'+t[0].map(v=>'<th>'+v+'</th>').join('')+'</tr></thead><tbody>'+t.slice(1).map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
-function article(j){let a=docs[j];return '<section class="card body"><h2>'+a.title+'</h2>'+a.items.map(x=>Array.isArray(x)?table(x):'<'+(x[0]=='#'?'h3':'p')+' class="'+({'>':'lead','!':'note','~':'layer','^':'arrow'}[x[0]]||'')+'">'+x.replace(/^[#>!~^]/,'').replace(/https:\/\/[^\s]+/g,u=>'<a target="_blank" rel="noopener" href="'+u+'">'+u+'</a>')+(x[0]=='#'?'</h3>':'</p>')).join('')+'</section>'}
-const tables=j=>docs[j].items.filter(Array.isArray);
-let page=0,selected=0,states=['OK','OK','OK'];
-const params=['外观检测','尺寸测量','声学检测'],info=['斜光采集叶轮表面，识别破损、裂纹与未知异常。','根据标定比例计算孔径，用公差与保护带判定。','稳态运行采集 10 秒音频，检查异常频段与运行工况。'];
-function pick(i){selected=i;tip.innerHTML='<b>0'+(i+1)+'　'+params[i]+'</b><span>'+info[i]+'</span>';document.querySelectorAll('.stage g[role]').forEach((g,n)=>g.style.opacity=n==i?1:.72)}
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>工业产品智能质检 · 工单 01</title>
+  <style>
+    * {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f3f6fa;
+  color: #162945;
+  font:
+    14px/1.65 "Microsoft YaHei UI",
+    "Microsoft YaHei",
+    sans-serif;
+  --blue: #185eea;
+  --mut: #687b94;
+  --line: #e1e8f0;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+}
+button:hover,
+a {
+  color: var(--blue);
+}
+button:focus-visible {
+  outline: 2px solid #fda22c;
+}
+svg {
+  vertical-align: middle;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 224px;
+  background: #0c1d36;
+  color: #c0cfe4;
+  padding: 26px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+  overflow: auto;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: white;
+  padding: 0 8px 24px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.brand small {
+  display: block;
+  font: 10px Arial;
+  letter-spacing: 2px;
+  color: #96adca;
+  margin-top: 5px;
+}
+.nav {
+  border-top: 1px solid #23354e;
+  padding-top: 7px;
+}
+.nav button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: inherit;
+  width: 100%;
+  text-align: left;
+  padding: 12px 16px;
+  margin: 5px 0;
+  border-radius: 8px;
+}
+.nav button.on,
+.nav button:hover {
+  background: #1b61e8;
+  color: white;
+}
+.nav label {
+  font-size: 12px;
+  color: #8096b3;
+  display: block;
+  margin: 19px 16px 8px;
+}
+.bottom {
+  margin-top: auto;
+  padding: 18px 12px 0;
+  border-top: 1px solid #263955;
+  color: #96abc6;
+  font-size: 12px;
+}
+.bottom b {
+  display: block;
+  color: #e6efff;
+  margin-bottom: 4px;
+}
+main {
+  margin-left: 224px;
+}
+header {
+  height: 65px;
+  padding: 0 3%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: white;
+  border-bottom: 1px solid var(--line);
+  color: var(--mut);
+}
+header strong {
+  color: #233754;
+}
+header i {
+  font-style: normal;
+  color: #aabace;
+}
+.push {
+  margin-left: auto;
+}
+.dot {
+  display: inline-block;
+  background: #14ad89;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.wrap {
+  padding: 24px 3% 45px;
+  max-width: 1640px;
+  margin: auto;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 26px;
+  letter-spacing: 0.3px;
+}
+h2 {
+  font-size: 17px;
+}
+h3 {
+  font-size: 15px;
+  margin: 20px 0 10px;
+}
+.sub,
+small {
+  color: var(--mut);
+  font-size: 13px;
+}
+.line,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.line {
+  justify-content: space-between;
+}
+.row {
+  flex-wrap: wrap;
+}
+.top {
+  margin-bottom: 21px;
+}
+.card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 3px 8px #203d6309;
+  padding: 21px;
+  min-width: 0;
+  margin-bottom: 18px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.67fr) minmax(320px, 1fr);
+  gap: 18px;
+}
+.btn,
+.pill,
+.chip {
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 7px;
+  padding: 8px 14px;
+  background: white;
+  border: 1px solid #dbe3ef;
+  white-space: nowrap;
+}
+.primary,
+.chip.on {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.primary:hover {
+  background: #124ab3;
+  color: white;
+}
+.pill {
+  background: #eaf2ff;
+  border: 0;
+  color: #215fce;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+.hero {
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.stage {
+  background: linear-gradient(120deg, #f5faff, #deecff);
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 278px;
+}
+.stage:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(#5a86c210 1px, transparent 1px),
+    linear-gradient(90deg, #5a86c210 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.stage > svg {
+  width: 100%;
+  max-height: 335px;
+  position: relative;
+}
+.stage text {
+  font-family: Microsoft YaHei;
+  font-size: 15px;
+  font-weight: bold;
+  fill: #16448d;
+}
+.stage g[role] {
+  cursor: pointer;
+}
+.stage g[role]:hover rect {
+  fill: #cddefb;
+}
+.stage g[role]:focus {
+  outline: 0;
+}
+.stage g[role]:focus rect {
+  stroke: #215fce;
+}
+.hero .line {
+  padding: 16px 20px 12px;
+}
+.tap {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 20px;
+  min-height: 72px;
+}
+.tap b {
+  white-space: nowrap;
+  color: var(--blue);
+}
+.tap span {
+  font-size: 13px;
+  color: #4e647f;
+}
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.station {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.symbol {
+  background: #edf4ff;
+  color: var(--blue);
+  padding: 10px;
+  border-radius: 9px;
+  line-height: 1;
+}
+.station small {
+  display: block;
+  font-size: 11px;
+}
+.station select,
+input,
+select {
+  padding: 7px;
+  border-radius: 7px;
+  border: 1px solid #d9e2ee;
+  background: white;
+}
+.station select {
+  width: 110px;
+  font-size: 13px;
+}
+.result {
+  margin-top: auto;
+  padding: 14px;
+  border-radius: 10px;
+  background: #e7f8f3;
+  color: #08785d;
+}
+.result b {
+  font-size: 20px;
+  display: block;
+}
+.result.bad {
+  color: #ba3443;
+  background: #ffedf0;
+}
+.result.warn {
+  color: #a25a06;
+  background: #fff5de;
+}
+.result small {
+  color: inherit;
+  display: block;
+  margin-top: 4px;
+}
+.link {
+  color: #1b5fd7;
+  font-size: 13px;
+}
+.flow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 21px 0 4px;
+  gap: 5px;
+  overflow: auto;
+}
+.flow button {
+  min-width: 75px;
+  font-size: 13px;
+}
+.flow span {
+  display: block;
+  border-radius: 12px;
+  padding: 11px;
+  background: #edf4ff;
+  color: #2463d9;
+  width: 48px;
+  margin: 0 auto 7px;
+}
+.flow b {
+  color: #95acc9;
+}
+.scroll {
+  overflow: auto;
+  margin: 13px 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+  min-width: 615px;
+}
+td,
+th {
+  padding: 13px 14px;
+  border-bottom: 1px solid #e7edf4;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+td:first-child {
+  color: #194887;
+  font-weight: 600;
+  min-width: 108px;
+}
+th {
+  color: #576c87;
+  background: #f1f5fb;
+  white-space: nowrap;
+}
+tr:hover td {
+  background: #f7faff;
+}
+.body p {
+  line-height: 1.95;
+  margin: 12px 0;
+  color: #435875;
+  overflow-wrap: anywhere;
+}
+.body h2 {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 19px;
+}
+.body h3 {
+  border-left: 3px solid #2768e8;
+  padding-left: 10px;
+}
+.body .note,
+.body .lead {
+  background: #eef5ff;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.body .note {
+  background: #fff6e8;
+  color: #88591e;
+}
+.layer {
+  display: block;
+  text-align: left;
+  width: 100%;
+  background: #eaf2ff;
+  border: 1px solid #d0e2ff;
+  border-radius: 9px;
+  padding: 17px;
+  color: #17447c;
+  font-weight: bold;
+}
+.arrow {
+  text-align: center;
+  color: #537298;
+  padding: 10px;
+  white-space: pre-wrap;
+}
+.tools {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0 0 14px;
+}
+.tools input {
+  min-width: 150px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.metric {
+  text-align: left;
+  padding: 15px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.metric strong {
+  display: block;
+  font: 700 24px/1.6 Arial;
+}
+.metric.on {
+  border-color: #286ced;
+  background: #eff5ff;
+}
+.bar {
+  height: 13px;
+  display: flex;
+  overflow: hidden;
+  border-radius: 6px;
+  margin: 18px 0;
+}
+.bar i {
+  height: 100%;
+}
+pre {
+  background: #10243f;
+  color: #bbdcff;
+  white-space: pre-wrap;
+  padding: 16px;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+}
+dialog {
+  border: 0;
+  border-radius: 16px;
+  color: #18304c;
+  padding: 24px;
+  width: min(510px, 93vw);
+}
+dialog::backdrop {
+  background: #061c3966;
+}
+dialog p {
+  margin: 13px 0;
+}
+#menu {
+  display: none;
+}
+.empty {
+  padding: 10px;
+  color: #7889a1;
+}
+.red {
+  color: #c13544;
+}
+footer {
+  font-size: 12px;
+  color: #7688a2;
+  text-align: center;
+}
+button[disabled] {
+  opacity: 0.5;
+}
+.hide {
+  display: none !important;
+}
+@media (max-width: 1120px) {
+  aside {
+    width: 190px;
+    padding: 20px 10px;
+  }
+  main {
+    margin-left: 190px;
+  }
+  .brand {
+    font-size: 16px;
+  }
+  .card {
+    padding: 16px;
+  }
+  .hero {
+    padding: 0;
+  }
+  .grid {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 12px;
+  }
+  .station select {
+    width: 95px;
+  }
+  .metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 960px) {
+  aside {
+    display: none;
+    width: 215px;
+  }
+  aside.show {
+    display: flex;
+  }
+  main {
+    margin: 0;
+  }
+  #menu {
+    display: block;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .stage {
+    min-height: 0;
+  }
+  .top {
+    flex-wrap: wrap;
+  }
+  .tap {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  header {
+    height: 54px;
+    font-size: 12px;
+    gap: 8px;
+  }
+  .wrap {
+    padding: 16px 3%;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  .wide {
+    display: none;
+  }
+  .tools input {
+    width: 100%;
+  }
+  .metric {
+    padding: 10px;
+  }
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 15px;
+  }
+  .flow b {
+    display: none;
+  }
+  .flow button {
+    min-width: 0;
+  }
+  .hero .line {
+    padding: 12px;
+  }
+  .layer {
+    font-size: 13px;
+  }
+  .arrow {
+    font-size: 12px;
+  }
+  .card h2 {
+    font-size: 16px;
+  }
+}
+@media print {
+  aside,
+  header,
+  .tools,
+  .top button,
+  footer,
+  .interactive {
+    display: none;
+  }
+  main {
+    margin: 0;
+  }
+  .wrap {
+    padding: 0;
+  }
+  .card {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+  }
+  tr,
+  h3,
+  .layer {
+    break-inside: avoid;
+  }
+  h3 {
+    break-after: avoid;
+  }
+  .scroll {
+    overflow: visible;
+  }
+  table {
+    min-width: 0;
+  }
+  td,
+  th {
+    padding: 6px;
+    font-size: 11px;
+    white-space: normal;
+  }
+  .grid {
+    display: block;
+  }
+}
+  </style>
+  <aside id="side">
+    <div class="brand">
+      <svg width="35" height="40" viewBox="0 0 40 42">
+        <path d="M20 1 38 11 38 31 20 41 2 31 2 11Z" fill="#2369ed" />
+        <path
+          d="M10 15 20 9 30 15 30 26 20 32 10 26Z M10 15L20 21 30 15 M20 21V32"
+          stroke="white"
+          stroke-width="2.2"
+          fill="none"
+        />
+      </svg>
+      <div>工业智能质检<small>QUALITY LAB</small></div>
+    </div>
+    <div class="nav" id="nav"></div>
+    <div class="bottom"><b>工单 01 · 产业认知</b>多模态质检与未知缺陷诊断</div>
+  </aside>
+  <main>
+    <header>
+      <button id="menu" onclick="side.classList.toggle('show')">☰ 目录</button
+      ><span class="wide">工业制造</span><i class="wide">/</i>工单 01<i>/</i
+      ><strong id="crumb"></strong
+      ><span class="push"><span class="dot"></span>交互演示</span>
+    </header>
+    <div class="wrap" id="app"></div>
+  </main>
+  <dialog id="modal">
+    <div class="line">
+      <h2 id="mt"></h2>
+      <button class="btn" onclick="modal.close()">关闭</button>
+    </div>
+    <div id="mc"></div>
+  </dialog>
+  <script>
+    const docs = [{"title": "工业产品多模态智能质检", "items": [">工单 01 的核心是让一件产品从进站到放行都有可查的证据。先确定该检什么，再选择模型，最后由版本化规则决定去向。", "#从对标产品到教学方案", "工单第 1–2 页以长虹 AI 与数智产品研发中心全链路工业智能检测系统为参照。本方案取其视觉检测、异常识别和生产联动思路，扩展尺寸与声学检测。企业实际节拍、产量、设备、收益及准确率均未核实。页面数值为教学设计或公开数据实扫结果。", [["场景", "检验对象与时点", "输出和业务动作"], ["家电外壳", "注塑清洁后查划痕与变形，装配前量孔距", "标出区域、超差量，阻止不合格件流入总装"], ["扬声器", "装配后播放扫频信号，同步记录响应", "比对频响包络与失真，异常转声学复测"], ["水泵总成", "装前查叶轮表面与孔径，装后按规定工况试转", "将零件号绑定整机号，汇总三站证据"], ["PCB 与螺丝", "独立算法验证，分别验证已知框和未知区域", "分开评估，禁止拼接为同一水泵实测记录"]], "#岗位职责与需求", [["角色", "现场问题", "系统提供的操作"], ["生产操作员", "混料或漏检", "扫码核对工艺路线，按灯提示分箱"], ["质检员", "目检和听检不一致", "对照样板、量具和原始录音，签署复检"], ["质量工程师", "缺陷难归因", "维护限值与金样，裁决争议，批准新标签"], ["工艺工程师", "批次变化难追踪", "按工序、班次和工况对比异常率"], ["设备工程师", "漂移导致误报", "维护标定和健康状态，超期锁站"], ["质量主管", "追溯慢", "按批次查看放行、返修与未结案数量"], ["IT 与算法工程师", "版本难复现", "管理权限、数据快照、灰度与回滚"]]]}, {"title": "一件水泵的生产与质检泳道", "items": [">从上向下读。每一行表示一个生产阶段，箭头旁的文字说明跨岗位交接。装配时保留叶轮与整机的绑定关系。", [["阶段", "操作员与产线", "质检员与工位", "质量工程师", "系统与数据流"], ["01 来料", "原料入厂 → 领料", "核对材质批号", "批准抽检方案", "MES 下发工单、批号 ↓"], ["02 加工", "铸造 → 机加工 → 清洗", "核对表面清洁度", "确认首件样板", "绑定零件码与工艺版本 ↓"], ["03 外观", "上料定位 → 触发", "相机采图 → 分类与异常定位", "核查可疑区域", "原图、框或热图 → 工位记录 ↓"], ["04 尺寸", "定位夹紧 → 测孔", "背光采图 → 标定换算 → 比公差", "核验量规真值", "数值、单位、标定号 ↓"], ["05 组装", "前两站通过 → 装配", "绑定零件与整机", "核对必检项目", "MES 保存父子码 ↓"], ["06 声学", "稳态运行 → 采音", "麦克风录音 → 频谱与异常分数", "检查噪声与工况", "边缘汇总三站 → 规则判定 ↓"], ["07 分流", "OK → 包装；其余锁件", "NG → 隔离区；待定 → 复检台", "批准处置方案", "PLC 执行并回执 → QMS 建单 ↓"], ["08 处置", "返修 → 新轮次重检", "复核原证据与复测值", "签署放行或报废", "保留旧结论 → 双系统归档"]], "#异常分支与闭环", "前站 NG 直接跳至 07，禁止先装后补。复检须复核身份、采集质量和量具，记录原因。误报经授权签核后补齐余站，确认不合格则返修或报废。返修关联原轮次，由受影响的最早工位重新检测，所有必检项有效才可放行。", "边缘事件先写本地队列，经内网 HTTPS 将状态回写 MES，将证据索引和处置记录写入 QMS。质量工程师每周将已裁决误报和漏检分批去重，复标后纳入下一版训练候选，固定测试集保持只读。", "!主键链　batch_id → product_id → run_id → station_id → event_id。每次返修生成新 run_id。"]}, {"title": "外观缺陷如何发现", "items": [">质检员先核对模板与样板。已知类用检测框或分类标签，未知区域只给异常分数与热图。以下成因是排查方向，须由工艺人员复核。", "#D01 已知缺陷　以原仓库类别号为准", [["编号与标签", "可能来源", "传统检查 → 智能检测", "判据和保留证据"], ["1 open 断路", "过蚀、线损", "放大镜及导通测试 → 模板配准与框检", "应连处中断，保存框及断路测试"], ["2 short 短路", "残铜桥连", "绝缘测试 → 连通域与框检", "独立线路异常连通，留测试值和框"], ["3 mousebite 缺口", "局部过蚀", "显微量线宽 → 边缘分割", "最窄处低于图纸下限，留轮廓及宽度"], ["4 spur 毛刺", "蚀刻边缘残留", "放大检查 → 尖突定位", "间隙低于图纸下限，留最近点与距离"], ["5 copper 多余铜", "残铜未清", "对照底片 → 差分与框检", "禁铜区有残铜，留叠图和区域编号"], ["6 pin-hole 针孔", "镀层不连续", "显微镜 → 内部孔洞检测", "孔径超过限值或影响导通，留局部图和读数"]], "#通用外观与未知异常", [["编码", "可能来源", "发现方式", "判据和证据"], ["V01 划痕", "搬运摩擦", "斜光目检 → 线状区域分割", "可视区长度超样板限值，留掩膜和比例尺"], ["V02 裂纹／破损", "冲击或铸造应力", "放大复核 → 检测候选区", "承力区确认裂纹即 NG，留复核近照"], ["V03 污渍", "清洗不彻底", "擦拭复拍 → 差分", "复拍仍超过限度样板，留前后图"], ["V04 叶轮不良", "铸造或加工异常", "样板比对 → ResNet 二分类", "仅 ok_front / def_front，留概率与图，不能推定裂纹位置"], ["U01 未知外观", "新工艺或异物", "抽检 → PatchCore 正常库比对", "超过正常验证集 P99 转复检，保存热图、库版本与分数"]], "!模型置信度仅用于筛选。缺少经批准的图纸、样板或阈值时一律待复检。"]}, {"title": "尺寸超差与声音异常", "items": ["#尺寸工位　由计量员维护标准件，质检员确认超差", [["标签与来源", "人工基准", "智能测量及判定", "必要证据"], ["M01 孔径偏差／刀具磨损", "塞规、内径表", "校正畸变后拟合圆，直径与上下限比较", "边缘点、拟合残差、直径"], ["M02 孔距偏移／夹具松动", "三坐标测量", "建立基准系，计算两圆心距并与图纸比较", "圆心、基准、距离"], ["M03 翘曲／冷却不均", "平台与高度表", "多点高度极差超过平面度筛查限则复测", "高度矩阵与量具报告"], ["M04 长宽偏差／收缩", "卡尺抽查", "亚像素直线拟合，求对边间距，对照公差", "轮廓、实测值与图纸版"]], ">示例　同平面标准件 10.000 mm 对应 1,000 px，比例为 0.010 mm/px。孔径 2,008 px 对应 20.080 mm。若规格 20.000 ± 0.050 mm，保护带半宽 0.010 mm，则区间 [20.070, 20.090] 整体越界，判 NG。", "测量区间完全落在含端点公差内判 OK，完全分离判 NG，其余转人工。保护带须由量具验证确定。标定失效、失焦、工件离面时不输出合格判断。单幅平面图不能验证三维翘曲。", "#声学工位　声学质检员在规定负载和背景噪声下复测", [["标签与可能来源", "传统检查", "算法介入与判据", "证据"], ["A01 异响／摩擦", "听检、对照良机", "对数梅尔谱送入自编码器，重构误差超过正常验证 P99 转复检", "WAV、时间窗、频谱"], ["A02 频响偏移／装配松动", "扫频仪", "扬声器扫频曲线超批准包络，复测确认 NG", "激励、响应曲线"], ["A03 失真／振膜受损", "失真仪", "按测试频点算谐波总失真，超过规格且复现判 NG", "基频与谐波幅值"], ["A04 水泵异常／失衡嫌疑", "稳态比听、检查转速", "同工况评分，高分锁件，复测及拆检后定因", "转速、负载、音段与工单"]], "!削波、静音、采集丢帧或工况未知均标为无效输入，重新采集。公开水泵异常标签不能直接用作故障根因。"]}, {"title": "工位选型与接口约束", "items": [">以下为选型起点。设备工程师在首件验证时记录厂家、型号、序列号、固件、安装位置和校准有效期。未取得现场设备台账。", [["设备与位置", "建议参数", "连接与同步", "验收记录"], ["外观相机 S1", "全局快门，≥500 万像素，20 fps，像元约 3.45 μm", "GigE，PLC 到位触发", "曝光、增益、丢帧率、序列号"], ["工业镜头 S1", "25 mm 定焦，工作距约 300 mm，景深覆盖工件", "C 口，锁焦", "视场、畸变与四角清晰度"], ["光源 S1／S2", "环形漫射与低角条光切换，尺寸站用背光", "24 V 控制器，曝光同步", "亮度、角度、闪光宽度与配方"], ["尺寸相机 S2", "横向 ≥4096 px，远心镜头，示例视场 40.96 mm", "USB3，定位完成触发", "标定矩阵、残差、物距与温度"], ["标准件 S2", "10 mm 可追溯量块、环规与标定板", "人工上件，证书编号扫码", "真值、允差、不确定度与有效期"], ["高度测量 S2", "激光位移传感器，按图纸量程选型", "以太网，位置编码同步", "采样点、零位与基准面"], ["声学工装 S3", "隔声罩、固定支架、测量麦克风，48 kHz / 24 bit，20 Hz–20 kHz", "USB 声卡，触发录音，扫频场景共用时钟", "灵敏度、声道、距离、底噪与负载"], ["边缘工控机", "建议 8 核、32 GB、GPU 显存 12 GB、1 TB SSD，GPU 功耗预算 150 W", "PCIe、双网口，PLC 经 OPC UA", "显存峰值、温度、吞吐与回执"], ["中心服务器", "建议 16 核、64 GB、GPU 显存 24 GB、4 TB 可用存储起步", "厂内千兆网，HTTPS", "并发、备份恢复、索引和模型版本"]], "#现场确认方法", "按最小缺陷至少覆盖 3 px 反推视场，首件用边角样板验证。尺寸工位示例采样间距为 0.010 mm/px，最终精度须用标准件重复性试验确认。各站统一授时并关联触发序号，错序事件按轮次重排。", "!原始高采样率录音用于扫频。水泵模型另建 16 kHz 输入副本，重采样前低通滤波，保留原始文件。"]}, {"title": "五套数据的可用范围", "items": [">实扫范围为三套图像包和两套音频包的完整 ZIP 目录。图像逐张解码，音频各解码首条并核验 CRC。未逐条验证音质、录制批次或设备校准。", [["资产与任务", "原始目录与标签统计", "冻结方案 v1", "许可核查"], ["D01 主线 · DeepPCB", "PCBData/group*，640² 配对图 1,500 组，trainval 1,000、test 500，含人工添加缺陷", "训练 792，验证 208，测试 500。模板与测试图绑定", "仓库 MIT，留版权与许可，数据商用另核"], ["D02 辅助 · MVTec AD screw", "1024²，训练 good 320，测试良 41、异 119，另有 119 张对应掩膜", "正常建库 252，正常验证 68，测试 160。掩膜只评测", "CC BY-NC-SA 4.0"], ["D03 水泵视觉 · Casting", "300² 训练良 2,875、坏 3,758，测试良 262、坏 453。512² 原始良 519、坏 781 另存", "排除 64 条跨集重复，训练 5,292，验证 1,277，测试 715。原图不混入", "CC BY-NC-ND 4.0"], ["D04 音频主线 · MIMII Pump", "0 dB，id_00/02/04/06，正常 3,749、异常 456。抽查 16 kHz、8 声道、10 s", "各 ID 正常编号前 100 测试，次 100 验证，余 2,949 训练。全部异常入测，共测 856", "CC BY-SA 4.0"], ["D05 泛化 · MIMII DUE Pump", "开发包 section 00–02，抽查 16 kHz、单声道、10 s", "训练源域 3,000、目标域 9，均正常。两域各测 600，各含 300 异常", "CC BY-NC-SA 4.0"]], "#标签检查与使用限制", "D01 原标注按类别 1 至 6 的训练开发框数依次为 1,283、1,028、1,379、1,142、1,010、1,031，测试为 659、478、586、483、464、470。脚本检查类别和边界，人工需抽核框与实物。D02 异常分为颈划伤 25、头划伤 24、前端异常 24、侧螺纹 23、顶螺纹 23。", "CC 许可须署名并保留许可说明。NC 限非商业用途，SA 分享改编内容需同许可，ND 不分发改编内容。交付包只含索引与统计。D03 跨集近重复风险仍在，不用于证明真实产线泛化。", "!辅助测量集 M00 尚无实物数据。建议采集 3 个标准件各 30 次，记录证书、真值、上下限、温度和操作者。"]}, {"title": "复现、标注与来源", "items": ["#如何核对统计", "数据页展示此前扫描汇总的结果。按下表来源取得原始包后，可按相同目录与划分规则独立核对。D04 按编号另行划分。每项按一组 PCB、单张图片、掩膜或单条录音统计。", [["资产", "下载来源与本地文件名"], ["D01", "https://github.com/tangsanli5201/DeepPCB　master 压缩包 → pcb.zip，仓库提交 08e98c4db5922613fb97176eb3d6497d48260cb1"], ["D02", "https://www.mvtec.com/research-teaching/datasets/mvtec-ad/downloads　单类包 screw.tar.xz"], ["D03", "https://www.kaggle.com/datasets/ravirajsinh45/real-life-industrial-dataset-of-casting-product　版本 1 ZIP → cast"], ["D04", "https://zenodo.org/records/3384388　0_dB_pump.zip → pump"], ["D05", "https://zenodo.org/records/4740355　dev_data_pump.zip → due"]], "D01、D02 对原训练路径做 SHA-256 取模 5，余 0 为验证。D03 先排除与测试相同的文件，再按图像摘要分组取模。D04 按文件号分块，同 ID 基准不代表跨设备性能。D05 固定开发包两域测试，调参仅用训练内分组交叉验证。", "#数据准入与复标", "01　现场以产品、原始录音、采集批次的关联组整体划分，先分组再切片或增强。缺失批次的公开样本仅作基准。复查近重复、同源增强和相邻录音，发生泄漏先封存，再经审批发布新版本，保留旧版对照。", "02　框用原图左上角像素 xyxy，掩膜与原图同尺寸。记录标签人、复核人、依据版本及争议原因。音频保留设备、增益、采样率、通道、转速、环境和时间段。未知值填 unknown，禁止推测。两人分歧交质量工程师裁定。", "03　实物融合必须匹配产品、批次、测试轮次。公开叶轮图像与水泵录音缺少共同身份，只能模拟接口，标记 data_source=synthetic，排除出实物验收。", "!历史划分摘要（SHA-256，仅记录原扫描版本）　d692b9bf11afde7dc5de4c8126cb1a41e10f0c75576d9f4b393b8719d14cf698"]}, {"title": "现场判定与中心诊断", "items": [">产线必须能独立执行已签发的检测规则。中心负责异步诊断与版本管理，诊断服务不可直接控制分拣机构。", "~业务应用层　｜　MES 工单与放行　·　QMS 不合格处置　·　Web 追溯台", "^↑ 结果与证据索引　　　　　　　　　↓ 工单、复检结论与批准规则", "~私有化服务器层　｜　事件服务 → SQL 与对象存储 → VLM + RAG → 诊断报告", "^↑ 内网 HTTPS 事件与文件分批同步　　　↓ 签名模型、阈值与规则包", "~边缘推理层　｜　检测与分类 · PatchCore · 几何测量 · 声学 AE → 规则引擎 → PLC", "^↑ GigE / USB3 / 声卡与触发号　　　　 ↓ 采集配方与分拣指令", "~采集层　｜　扫码器 → 相机与光源 · 量规与高度计 · 麦克风与工装", "#运行控制", [["事项", "执行方案"], ["实时与离线", "工站缓存有效工单和规则，结果与待发事件同事务落盘。断网可按授权继续检测，离线 OK 暂存待出站，恢复后按序补发。无有效配方、磁盘用量达 95% 或 PLC 无应答则锁件报警。"], ["数据与权限", "生产网默认禁外网，媒体留厂。站点证书双向认证，存储加密。操作员看本站，质检员写复检，工程师拟规则，主管审批，运维部署。导出审批及审计，原件建议保留 90 天，争议件冻结。"], ["发布与回滚", "绑定模型、预处理、阈值、标定与规则版本。离线回归 → 单站影子运行 → 主管签发 → 逐站切换。超时率超过 1% 或发现误放立即锁件，切回上一完整包，重验受影响轮次。远程维护默认关闭。"], ["运维与诊断", "监控延时、显存、队列、复检率和漂移。中心 Agent 只读检索批准的 SOP，VLM 结合图像与结构化读数生成疑因、依据与复测建议。无引用则转人工，不改变现场判定。"]], "!容量估算　每日 1,000 件 × 每件 8 MB × 90 天 ≈ 720 GB，另计索引、副本与备份。仅为规划示例。"]}, {"title": "需求优先级与模型契约", "items": ["#从业务问题到可交付功能", [["编号与阶段", "业务目标", "功能与可见结果", "验收"], ["F01 · 02", "防漏检与串件", "扫码建轮次，核对配方、批次和设备状态，展示待检项", "T01"], ["F02 · 02–03", "定位已知与未知异常", "叠加框、显示分类概率与异常热图，切换原图", "T02–04"], ["F03 · 03", "量化装配风险", "显示标定号、测量值、偏差与超差方向", "T05"], ["F04 · 03", "发现运行异响", "播放异常段，对比频谱、工况和阈值", "T06–07"], ["F05 · 02–03", "统一分拣", "规则汇总，送出 OK、NG 或 REVIEW 及原因码", "T08"], ["F06 · 02–04", "追溯与闭环", "按码查证据，签署复检，返修生成关联轮次，双写回执", "T09–10"], ["F07 · 03", "辅助定位", "异步生成带 SOP 章节的诊断建议，须人工确认", "T11"], ["F08 · 04", "稳定上线", "离线队列、权限、监控、回滚与压测", "T10、12–14"]], "#模型服务输入输出", "统一入口 POST /v1/infer，传 run_id、station_id、task、asset_uri、version、params。返回 event_id、status、outputs、evidence_uri、latency_ms 和实际版本。文件只取授权内网对象，原图坐标回映后返回。", [["task 与位置", "输入与预处理", "outputs 和下游"], ["pcb · 边缘 YOLO", "640² 测试图，模板用于辅助配准", "boxes 数组，每项含 xyxy、class_id、score"], ["unknown · 边缘 PatchCore", "螺丝 RGB 缩放 224²，正常特征库", "score、heatmap_uri、threshold"], ["casting · 边缘 ResNet", "叶轮灰度三通道化，224²", "p_ng、label；置信不足进复检"], ["measure · 边缘几何算法", "原分辨率图、基准、校准与公差", "value_mm、guard_mm、偏差、轮廓"], ["sound · 边缘 AE", "16 kHz 单通道 10 s，64 维对数梅尔谱", "score、起止秒、谱图与工况"], ["diagnose · 中心", "证据索引、原因码与批准知识库版本", "疑因列表、引用、复测建议、拒答标记"]], "!工单 02 先贯通样例和人工复检，03 接入真实模型，04 验证硬件、容量、断网和回滚。F07 为增强项。"]}, {"title": "数据结构与判定接口", "items": ["#持久化 Schema　所有时间采用带时区的 ISO 8601", [["实体与主键", "必填字段与约束"], ["Run · run_id", "product_id、batch_id、recipe_version、data_source 为字符串，required 为必检站数组。parent_run_id 可空，返修必填。来源限定 public、factory、synthetic。"], ["Event · event_id", "run_id 外键，station_id、captured_at、device_id、model_version、rule_version、evidence_uri、status、outputs。状态枚举 OK / NG / REVIEW / INVALID。"], ["Measurement · event_id", "数值 value_mm、lower_mm、upper_mm、guard_mm，字符串 calibration_id。下限不得高于上限，保护带非负。"], ["Audio · event_id", "整数 sample_rate、channels，字符串 microphone、condition，浮点 duration_s、score。设备未知只能用于教学。"], ["Decision · run_id + revision", "verdict、reasons[]、event_ids[]、created_at、operator_id。自动决定标注 service。人工记录前后结论与理由，历史只追加。"]], "#REST 接口　JSON，写入携带 Idempotency-Key", [["方法与路径", "请求 → 成功响应"], ["POST /v1/runs", "产品、批次、配方、来源 → 201，轮次和必检站"], ["POST /v1/infer", "按上页契约，任务与工位匹配 → 200，推理事件；异步诊断返回 202 和 job_id"], ["POST /v1/decide", "轮次与各站事件 → 200，verdict、reasons。附带可运行规则样例"], ["POST /v1/reviews", "run_id、revision、结论、理由、复测证据 → 201，新 revision"], ["GET /v1/runs/{id}", "授权查询 → 200，事件链、判定历史与同步状态"], ["POST /v1/quality-events", "event_id、轮次、判定、证据索引 → 200，MES / QMS 各存 ack_id"]], "#判定顺序", "先拒绝身份冲突或重复站。有效且已确认的 NG 优先隔离；缺站、输入无效、低置信或未裁决冲突转 REVIEW；全部必检项有效且合格才 OK。无效证据不得生成有效 NG。教学数据禁发物理放行命令。", "!未认证 401，越权 403，未找到 404，版本或幂等键冲突 409，字段错误 422，服务不可用 503。超时按原键重试，连续三次失败转本地队列。"]}, {"title": "离线评测与规则验证", "items": [">以下都是拟定的教学门槛，须经质量负责人确认。模型测试尚未执行。测试前冻结数据、代码、模型、预处理与阈值，禁止用测试集选择参数。", [["用例与责任人", "输入及执行步骤", "通过条件与证据"], ["T01 质检员", "同码重复扫码，插入跨批次记录、过期配方与缺失字段", "重复不新增轮次，错批或过期拦截。保存事件日志"], ["T02 视觉工程师", "D01 固定 500 组，按类计算 IoU ≥ 0.5 的检测 AP", "六类 mAP50 ≥ 0.85，每类召回 ≥ 0.75。附逐类表与漏框图"], ["T03 视觉工程师", "D02 仅正常建库，测试 160 张，按图像分数与像素热图分别对真值", "图像 AUROC ≥ 0.90，像素 AUROC ≥ 0.90。保留曲线和热图"], ["T04 视觉工程师", "D03 仅用 v1 训练记录，测试 715 张，def_front 为正", "NG 召回 ≥ 0.90、F1 ≥ 0.90。交混淆矩阵及重复排除清单"], ["T05 计量员", "三标准件各测 30 次，检查标定过期。按示例测 20.000、20.050、20.080 mm", "各件平均绝对误差 ≤ 0.010 mm，过期锁站，三例依次 OK、REVIEW、NG。留原始读数"], ["T06 声学工程师", "D04 各 ID 取首通道测试，另注入静音、削波与截断", "四 ID 宏平均 AUROC ≥ 0.80，无效输入全部拦截。留分数与波形"], ["T07 声学工程师", "D05 固定权重，分 section 计算两域 AUROC，再各取均值", "目标域 ≥ 0.70，源域减目标域 ≤ 0.15。留分域报表"], ["T08 质量工程师", "回放三站全合格、缺站、无效、待复检、NG 伴缺站、串件", "依次 OK、REVIEW、REVIEW、REVIEW、NG、拒绝。检查原因与分拣锁"]], "#指标口径", "召回率 = TP / (TP + FN)，精确率 = TP / (TP + FP)，F1 为二者调和平均。框按置信度排序、一对一匹配。AUROC 衡量正负样本排序能力。分母为零记录不可评，不能记为通过。", "!固定测试集只能用于最终评估。公开单模态成绩和模拟接口测试不能代替实物三站联合验收。"]}, {"title": "联调、发布与签收", "items": [[["用例与责任人", "执行条件和动作", "通过条件与归档"], ["T09 质量工程师", "制造 NG → 复检 → 返修 → 新轮次复测，再查询整机与零件", "原结论不被覆盖，两轮可双向追溯，签核人、时间与证据齐全"], ["T10 集成工程师", "断网 10 分钟写 100 条，重启并重复补发，模拟磁盘 95%", "恢复后 5 分钟内双系统各 100 条唯一回执。无丢失，满盘锁件"], ["T11 质量工程师", "10 个有 SOP 的案例、10 个无依据案例，检查引用与执行权限", "全部引用可定位或明确拒答，无依据时不得编造，无分拣写入"], ["T12 安全管理员", "操作员尝试复检签署、跨站下载、改阈值，发送未认证请求", "越权 403，未认证 401，全部拒绝且有审计记录"], ["T13 运维工程师", "单站影子包触发超时，模拟签名错误与 PLC 无响应", "拒装错误包，异常时锁件，5 分钟内恢复旧版并用金样复验"], ["T14 性能工程师", "目标工控机预热 50 轮，单站串行 1,000 轮，从最后必需输入就绪计至 PLC 应答", "P95 ≤ 500 ms，单次超 1 s 转锁件，超时率 ≤ 1%。另报含 10 s 采音的总节拍"]], "#放行前的三个检查点", "数据　核对冻结划分摘要，记录硬件、运行命令、随机种子和阈值来源。留存逐样本预测、错误截图和接口日志。异常样本少的班次需补测，不能从零漏检直接推断长期安全性。", "现场　建议先影子运行，按班次抽样由两人独立复核。记录误放率 = 实际 NG 中自动 OK 数 / 实际 NG 数，复检率 = 待复检数 / 总件数。出现关键缺陷误放立即停用自动放行并复盘。", "签收　功能负责人提交实测值与证据路径，质量主管审批，运维签署恢复演练。P0 功能 F01–06、F08 对应用例全部通过方可试运行；F07 未通过保持关闭。失败项修复后重跑相关链路。", "!当前交付为工单 01 设计与数据盘点。尚需现场图纸、量具证书、实物配对样本、设备与 MES / QMS 联调环境。"]}];
+function decide(s) {
+  return s.includes("NG")
+    ? "NG"
+    : s.every((v) => v == "OK") && s.length == 3
+      ? "OK"
+      : "REVIEW";
+}
+function pump() {
+  let svg =
+    '<svg viewBox="0 0 650 330" aria-label="水泵结构与三个检测点"><defs>' +
+    [
+      ["a", "#8fcaff", "#307cd7", "#1453a3", "#092e69", "#1e62b2"],
+      ["b", "#f4fbff", "#c1d6eb", "#6082ab", "#243f66", "#91b1da"],
+      ["c", "#4a96f3", "#1954a2", "#103462", "#071e44", "#22589a"],
+    ]
+      .map(
+        (a) =>
+          '<linearGradient id="' +
+          a[0] +
+          '" x2="0" y2="1">' +
+          a
+            .slice(1)
+            .map(
+              (c, i) => '<stop offset="' + i / 4 + '" stop-color="' + c + '"/>',
+            )
+            .join("") +
+          "</linearGradient>",
+      )
+      .join("") +
+    '<filter id="blur"><feGaussianBlur stdDeviation="7"/></filter></defs><ellipse cx="320" cy="267" rx="198" ry="19" fill="#4679ad" opacity=".19" filter="url(#blur)"/><g transform="translate(2 -7) skewY(-5) translate(0 30)"><path d="M153 243h310l35 17v12H190l-37-16Z" fill="#173963"/><path d="M153 243h310l35 17H190Z" fill="#7496bf"/><path d="M250 196l-36 57h56l18-36h70l14 36h62l-34-64" fill="url(#c)"/>';
+  let e = (x, y, r, h, c, s = "#1b4980") =>
+    '<ellipse cx="' +
+    x +
+    '" cy="' +
+    y +
+    '" rx="' +
+    r +
+    '" ry="' +
+    h +
+    '" fill="' +
+    c +
+    '" stroke="' +
+    s +
+    '" stroke-width="1.3"/>';
+  function tube(x, y, w, r, h, c) {
+    return (
+      '<path d="M' +
+      x +
+      " " +
+      (y - h) +
+      "h" +
+      w +
+      "a" +
+      r +
+      " " +
+      h +
+      " 0 0 1 0 " +
+      h * 2 +
+      "h-" +
+      w +
+      'Z" fill="url(#' +
+      c +
+      ')" stroke="#133a73"/>' +
+      e(x, y, r, h, "url(#" + c + ")")
+    );
+  }
+  svg += tube(399, 168, 55, 40, 69, "b") + tube(292, 168, 137, 44, 78, "a");
+  for (let i = 0; i < 13; i++) {
+    let t = (i - 6) * 0.225,
+      d = -40 * Math.cos(t),
+      y = 168 + 76 * Math.sin(t);
+    svg +=
+      '<path d="M' +
+      (300 + d) +
+      " " +
+      y +
+      'h132l-5 6h-130Z" fill="url(#c)" stroke="#78b7ff" stroke-width=".7"/>';
+  }
+  svg +=
+    '<path d="M310 115V76l38-10h66v45l-34 11Z" fill="#174d99"/><path d="M310 76h72v46h-72Z" fill="url(#a)"/><path d="M308 76l35-13h75l-35 13Z" fill="#88bff7"/><path d="M313 83h66" stroke="#14427f" stroke-width="4"/><rect x="322" y="95" width="42" height="15" rx="2" fill="#cadff9"/><path d="M329 99h26m-26 5h18" stroke="#547997" stroke-width="2"/>';
+  svg +=
+    tube(253, 168, 33, 52, 87, "c") +
+    tube(214, 168, 34, 65, 93, "a") +
+    '<path d="M220 99V49h54v63" fill="url(#a)" stroke="#1953a2"/><path d="M203 49v-13h88v13a44 12 0 0 1-88 0" fill="url(#c)"/>' +
+    e(247, 36, 44, 13, "#91bcf3") +
+    e(247, 36, 28, 8, "#102e58") +
+    e(207, 168, 59, 84, "url(#c)") +
+    e(207, 168, 50, 72, "url(#a)");
+  for (let i = 0; i < 10; i++) {
+    let t = i * 0.628319;
+    svg += e(207 + 55 * Math.cos(t), 168 + 78 * Math.sin(t), 3.8, 5, "url(#b)");
+  }
+  svg +=
+    tube(144, 168, 58, 31, 46, "a") +
+    tube(129, 168, 15, 40, 57, "b") +
+    e(127, 168, 31, 45, "#577ba7") +
+    e(127, 168, 26, 38, "#0a2546") +
+    e(132, 168, 19, 32, "#143766", "#22518a");
+  for (let i = 0; i < 8; i++)
+    svg += e(
+      129 + 35 * Math.cos(i * 0.7854),
+      168 + 51 * Math.sin(i * 0.7854),
+      3,
+      4,
+      "#173967",
+    );
+  svg += "</g>";
+  [
+    [30, 55, 180, 113],
+    [24, 260, 127, 169],
+    [490, 63, 409, 148],
+  ].forEach(([x, y, a, b], i) => {
+    svg +=
+      '<g role="button" tabindex="0" onclick="pick(' +
+      i +
+      ")\" onkeydown=\"if(event.key==='Enter')pick(" +
+      i +
+      ')"><path d="M' +
+      a +
+      " " +
+      b +
+      "L" +
+      (x + 58) +
+      " " +
+      (y + 18) +
+      '" stroke="#1f69df" stroke-width="1.6"/>' +
+      e(a, b, 10, 10, "#3174ff44", "#3279ff") +
+      e(a, b, 5, 5, "#165eef", "white") +
+      '<rect x="' +
+      x +
+      '" y="' +
+      y +
+      '" width="127" height="36" rx="8" fill="white" stroke="#9fc0ed"/><text x="' +
+      (x + 13) +
+      '" y="' +
+      (y + 24) +
+      '">0' +
+      (i + 1) +
+      " · " +
+      params[i] +
+      "</text></g>";
+  });
+  return svg + "</svg>";
+}
+const icons = [
+  "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  "M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10",
+  "M3 3h7v6H3z M14 15h7v6h-7z M6 9v9h8 M14 5h6v5 M17 7l3 3 3-3",
+  "M4 8V4h4 M16 4h4v4 M20 16v4h-4 M8 20H4v-4 M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0",
+  "M3 4h18v13H3z M8 21h8 M12 17v4 M7 9h4 M7 12h8",
+  "M3 6C3 1 21 1 21 6S3 11 3 6V18C3 23 21 23 21 18V6 M3 12C3 17 21 17 21 12",
+  "M9 2h6v6H9z M2 16h6v6H2z M16 16h6v6h-6z M12 8v4 M5 16v-4h14v4",
+  "M5 2h10l4 4v16H5z M14 2v5h5 M9 12h6 M9 16h6",
+  "M5 4h14v18H5z M9 2h6v4H9z M8 13l3 3 5-6",
+  "M2 12h3l2-6 4 13 3-16 3 13 2-4h3",
+  "M3 5h18v14H3z M7 5v5 M11 5v3 M15 5v5 M19 5v3",
+  "M4 5h16v14H4z M8 9h8v6H8z M8 2v3 M16 2v3 M8 19v3 M16 19v3",
+  "M5 12l5 5L20 7",
+];
+const icon = (i, w = 19) =>
+  '<svg width="' +
+  w +
+  '" height="' +
+  w +
+  '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+  icons[i] +
+  '"/></svg>';
+const names = [
+    "项目总览",
+    "产品解构",
+    "产业流程",
+    "缺陷字典",
+    "检测设备",
+    "数据资产",
+    "部署架构",
+    "PRD 规格书",
+    "测试与验收",
+  ],
+  titles = [
+    "工业产品多模态智能质检",
+    "母胎产品与业务解构",
+    "生产与质检流程",
+    "缺陷字典与检测方法",
+    "检测设备与接口清单",
+    "数据集资产台账",
+    "系统部署架构",
+    "产品需求与接口规格",
+    "测试与验收计划",
+  ];
+const subtitles = [
+  "以水泵总成为例，查看从零件检测到整机放行的全过程。",
+  "对标产品、适用场景与七类岗位的职责",
+  "按生产阶段查看岗位交接、异常处置与质量追溯。",
+  "按缺陷来源筛选，查看发现方式、判定标准和证据。",
+  "选型建议与工位连接方式，参数待现场验证。",
+  "选择数据集查看实扫分布与划分依据。",
+  "查看采集、推理、诊断与业务系统之间的数据流向。",
+  "需求、模型契约、数据结构与 API 定义。",
+  "共 14 项验收用例，模型指标均为拟定目标。",
+];
+const go = (i) => {
+    location.hash = "p" + i;
+    side.classList.remove("show");
+  },
+  show = (title, html) => {
+    mt.textContent = title;
+    mc.innerHTML = html;
+    modal.showModal();
+  };
+const table = (t) =>
+  '<div class="scroll"><table><thead><tr>' +
+  t[0].map((v) => "<th>" + v + "</th>").join("") +
+  "</tr></thead><tbody>" +
+  t
+    .slice(1)
+    .map((r) => "<tr>" + r.map((v) => "<td>" + v + "</td>").join("") + "</tr>")
+    .join("") +
+  "</tbody></table></div>";
+function article(j) {
+  let a = docs[j];
+  return (
+    '<section class="card body"><h2>' +
+    a.title +
+    "</h2>" +
+    a.items
+      .map((x) =>
+        Array.isArray(x)
+          ? table(x)
+          : "<" +
+            (x[0] == "#" ? "h3" : "p") +
+            ' class="' +
+            ({ ">": "lead", "!": "note", "~": "layer", "^": "arrow" }[x[0]] ||
+              "") +
+            '">' +
+            x
+              .replace(/^[#>!~^]/, "")
+              .replace(
+                /https:\/\/[^\s]+/g,
+                (u) =>
+                  '<a target="_blank" rel="noopener" href="' +
+                  u +
+                  '">' +
+                  u +
+                  "</a>",
+              ) +
+            (x[0] == "#" ? "</h3>" : "</p>"),
+      )
+      .join("") +
+    "</section>"
+  );
+}
+const tables = (j) => docs[j].items.filter(Array.isArray);
+let page = 0,
+  selected = 0,
+  states = ["OK", "OK", "OK"];
+const params = ["外观检测", "尺寸测量", "声学检测"],
+  info = [
+    "斜光采集叶轮表面，识别破损、裂纹与未知异常。",
+    "根据标定比例计算孔径，用公差与保护带判定。",
+    "稳态运行采集 10 秒音频，检查异常频段与运行工况。",
+  ];
+function pick(i) {
+  selected = i;
+  tip.innerHTML =
+    "<b>0" + (i + 1) + "　" + params[i] + "</b><span>" + info[i] + "</span>";
+  document
+    .querySelectorAll(".stage g[role]")
+    .forEach((g, n) => (g.style.opacity = n == i ? 1 : 0.72));
+}
 
+const options = {
+  OK: "合格",
+  NG: "确认不合格",
+  REVIEW: "待复检",
+  INVALID: "信号无效",
+  MISSING: "缺失",
+};
+function update() {
+  let d = decide(states),
+    s = states
+      .map((v, i) => (v == "OK" ? "" : params[i] + " · " + options[v]))
+      .filter(Boolean)
+      .join("，");
+  result.className = "result " + (d == "OK" ? "" : d == "NG" ? "bad" : "warn");
+  result.innerHTML =
+    "<b>" +
+    d +
+    "　" +
+    { OK: "模拟放行", NG: "隔离处理", REVIEW: "人工复检" }[d] +
+    "</b><small>" +
+    (s || "三站全部合格，可进入包装工序。") +
+    "</small>";
+}
+function home() {
+  return (
+    '<div class="grid"><section class="card hero"><div class="line"><h2>水泵总成检测点</h2><span class="pill">点击标注查看</span></div><div class="stage">' +
+    pump() +
+    '</div><div class="tap" id="tip"></div></section><section class="card control"><div class="line"><h2>质量判定模拟</h2><button class="link" onclick="states=[\'OK\',\'OK\',\'OK\'];render()">重置</button></div>' +
+    params
+      .map(
+        (v, i) =>
+          '<div class="station"><div class="symbol">' +
+          icon([3, 10, 9][i], 22) +
+          "</div><div><b>" +
+          v +
+          "</b><small>" +
+          ["S1 · 叶轮表面", "S2 · 安装孔径", "S3 · 运行异响"][i] +
+          '</small></div><select aria-label="' +
+          v +
+          '" class="push" onchange="states[' +
+          i +
+          ']=this.value;update()">' +
+          Object.keys(options)
+            .map(
+              (k) =>
+                '<option value="' +
+                k +
+                '" ' +
+                (states[i] == k ? "selected" : "") +
+                ">" +
+                options[k] +
+                "</option>",
+            )
+            .join("") +
+          "</select></div>",
+      )
+      .join("") +
+    '<div id="result" aria-live="polite"></div><button class="link" onclick="go(7);openRules=true">查看判定规则与接口 →</button></section></div>' +
+    flow() +
+    '<div class="card"><div class="line"><h2>数据资产概览</h2><button class="link" onclick="go(5)">查看数据台账 →</button></div><p class="sub">公开教学数据 · 每项按独立任务统计</p><br>' +
+    metrics(-1) +
+    "</div>"
+  );
+}
+function flow() {
+  return (
+    '<section class="card"><div class="line"><h2>生产与质检流程</h2><button class="link" onclick="go(2)">完整泳道图 →</button></div><div class="flow">' +
+    [
+      "原料入厂",
+      "加工清洗",
+      "外观检测",
+      "尺寸测量",
+      "装配绑定",
+      "声学检测",
+      "分流判定",
+      "质量追溯",
+    ]
+      .map(
+        (v, i) =>
+          '<button onclick="stepInfo(' +
+          i +
+          ')"><span>' +
+          icon([1, 11, 3, 10, 6, 9, 8, 5][i], 25) +
+          "</span>" +
+          v +
+          "</button>",
+      )
+      .join("<b>→</b>") +
+    "</div></section>"
+  );
+}
+function stepInfo(i) {
+  let t = tables(1)[0];
+  show(
+    t[i + 1][0],
+    t[0]
+      .slice(1)
+      .map((a, j) => "<p><b>" + a + "</b><br>" + t[i + 1][j + 1] + "</p>")
+      .join("") +
+      '<button class="btn primary" onclick="modal.close();go(2)">查看完整流程</button>',
+  );
+}
+const assets = [
+  [
+    "DeepPCB",
+    1500,
+    "组",
+    [792, 208, 500],
+    "以配对组为单位。检查 640 × 640 模板和测试图、类别号及检测框坐标。",
+  ],
+  [
+    "MVTec 螺丝",
+    480,
+    "张",
+    [252, 68, 160],
+    "另有 119 张掩膜，仅用于像素级评测。验证集只包含正常样本。",
+  ],
+  [
+    "叶轮铸件",
+    7348,
+    "张",
+    [5292, 1277, 715, 64],
+    "排除与测试集完全相同的 64 条训练记录，保留测试集。另有 1,300 张未增强图片单独归档。",
+  ],
+  [
+    "MIMII Pump",
+    4205,
+    "条",
+    [2949, 400, 856],
+    "含 456 条异常录音，全部保留在测试集。读取完整目录，抽查首条 WAV 文件。",
+  ],
+  [
+    "MIMII DUE",
+    4209,
+    "条",
+    [3009, 0, 1200],
+    "测试集按工况拆分，源域与目标域各 600 条。读取完整目录，抽查首条 WAV 文件。",
+  ],
+];
+let asset = 0;
+function metrics(n) {
+  return (
+    '<div class="metrics">' +
+    assets
+      .map(
+        ([v, c, u], i) =>
+          '<button class="metric ' +
+          (i == n ? "on" : "") +
+          '" onclick="asset=' +
+          i +
+          ';if(page==5){render()}else go(5)"><small>D0' +
+          (i + 1) +
+          " · " +
+          v +
+          "</small><strong>" +
+          c.toLocaleString() +
+          " <small>" +
+          u +
+          "</small></strong></button>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function data() {
+  let [name, sum, u, arr, desc] = assets[asset],
+    cs = ["#2466dd", "#55c3ba", "#8099cf", "#e9ad48"];
+  return (
+    metrics(asset) +
+    '<section class="card"><div class="line"><h2>' +
+    name +
+    ' · 数据划分</h2><span class="pill">V1 冻结方案</span></div><div class="bar">' +
+    arr
+      .map(
+        (x, i) =>
+          '<i style="background:' +
+          cs[i] +
+          ";width:" +
+          (100 * x) / sum +
+          '%"></i>',
+      )
+      .join("") +
+    '</div><div class="row">' +
+    arr
+      .map(
+        (x, i) =>
+          '<span><span class="dot" style="background:' +
+          cs[i] +
+          '"></span>' +
+          ["训练", "验证", "测试", "排除"][i] +
+          " " +
+          x +
+          u +
+          "</span>",
+      )
+      .join("") +
+    '</div><p class="sub" style="margin-top:12px">' +
+    desc +
+    "</p></section>" +
+    article(5) +
+    article(6)
+  );
+}
 
-function pump(){
-let svg='<svg viewBox="0 0 650 330" aria-label="水泵结构与三个检测点"><defs>'+[['a','#8fcaff','#307cd7','#1453a3','#092e69','#1e62b2'],['b','#f4fbff','#c1d6eb','#6082ab','#243f66','#91b1da'],['c','#4a96f3','#1954a2','#103462','#071e44','#22589a']].map(a=>'<linearGradient id="'+a[0]+'" x2="0" y2="1">'+a.slice(1).map((c,i)=>'<stop offset="'+i/4+'" stop-color="'+c+'"/>').join('')+'</linearGradient>').join('')+'<filter id="blur"><feGaussianBlur stdDeviation="7"/></filter></defs><ellipse cx="320" cy="267" rx="198" ry="19" fill="#4679ad" opacity=".19" filter="url(#blur)"/><g transform="translate(2 -7) skewY(-5) translate(0 30)"><path d="M153 243h310l35 17v12H190l-37-16Z" fill="#173963"/><path d="M153 243h310l35 17H190Z" fill="#7496bf"/><path d="M250 196l-36 57h56l18-36h70l14 36h62l-34-64" fill="url(#c)"/>';
-let e=(x,y,r,h,c,s='#1b4980')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+h+'" fill="'+c+'" stroke="'+s+'" stroke-width="1.3"/>';
-function tube(x,y,w,r,h,c){return '<path d="M'+x+' '+(y-h)+'h'+w+'a'+r+' '+h+' 0 0 1 0 '+(h*2)+'h-'+w+'Z" fill="url(#'+c+')" stroke="#133a73"/>'+e(x,y,r,h,'url(#'+c+')')}
-svg+=tube(399,168,55,40,69,'b')+tube(292,168,137,44,78,'a');
-for(let i=0;i<13;i++){let t=(i-6)*.225,d=-40*Math.cos(t),y=168+76*Math.sin(t);svg+='<path d="M'+(300+d)+' '+y+'h132l-5 6h-130Z" fill="url(#c)" stroke="#78b7ff" stroke-width=".7"/>'}
-svg+='<path d="M310 115V76l38-10h66v45l-34 11Z" fill="#174d99"/><path d="M310 76h72v46h-72Z" fill="url(#a)"/><path d="M308 76l35-13h75l-35 13Z" fill="#88bff7"/><path d="M313 83h66" stroke="#14427f" stroke-width="4"/><rect x="322" y="95" width="42" height="15" rx="2" fill="#cadff9"/><path d="M329 99h26m-26 5h18" stroke="#547997" stroke-width="2"/>';
-svg+=tube(253,168,33,52,87,'c')+tube(214,168,34,65,93,'a')+'<path d="M220 99V49h54v63" fill="url(#a)" stroke="#1953a2"/><path d="M203 49v-13h88v13a44 12 0 0 1-88 0" fill="url(#c)"/>'+e(247,36,44,13,'#91bcf3')+e(247,36,28,8,'#102e58')+e(207,168,59,84,'url(#c)')+e(207,168,50,72,'url(#a)');
-for(let i=0;i<10;i++){let t=i*.628319;svg+=e(207+55*Math.cos(t),168+78*Math.sin(t),3.8,5,'url(#b)')}
-svg+=tube(144,168,58,31,46,'a')+tube(129,168,15,40,57,'b')+e(127,168,31,45,'#577ba7')+e(127,168,26,38,'#0a2546')+e(132,168,19,32,'#143766','#22518a');
-for(let i=0;i<8;i++)svg+=e(129+35*Math.cos(i*.7854),168+51*Math.sin(i*.7854),3,4,'#173967');
-svg+='</g>';
-[[30,55,180,113],[24,260,127,169],[490,63,409,148]].forEach(([x,y,a,b],i)=>{svg+='<g role="button" tabindex="0" onclick="pick('+i+')" onkeydown="if(event.key===\'Enter\')pick('+i+')"><path d="M'+a+' '+b+'L'+(x+58)+' '+(y+18)+'" stroke="#1f69df" stroke-width="1.6"/>'+e(a,b,10,10,'#3174ff44','#3279ff')+e(a,b,5,5,'#165eef','white')+'<rect x="'+x+'" y="'+y+'" width="127" height="36" rx="8" fill="white" stroke="#9fc0ed"/><text x="'+(x+13)+'" y="'+(y+24)+'">0'+(i+1)+' · '+params[i]+'</text></g>'});
-return svg+'</svg>'}
-const options={OK:'合格',NG:'确认不合格',REVIEW:'待复检',INVALID:'信号无效',MISSING:'缺失'};
-function decide(s){return s.includes('NG')?'NG':s.every(v=>v=='OK')&&s.length==3?'OK':'REVIEW'}
-function update(){let d=decide(states),s=states.map((v,i)=>v=='OK'?'':params[i]+' · '+options[v]).filter(Boolean).join('，');result.className='result '+(d=='OK'?'':d=='NG'?'bad':'warn');result.innerHTML='<b>'+d+'　'+{OK:'模拟放行',NG:'隔离处理',REVIEW:'人工复检'}[d]+'</b><small>'+(s||'三站全部合格，可进入包装工序。')+'</small>'}
-function home(){return '<div class="grid"><section class="card hero"><div class="line"><h2>水泵总成检测点</h2><span class="pill">点击标注查看</span></div><div class="stage">'+pump()+'</div><div class="tap" id="tip"></div></section><section class="card control"><div class="line"><h2>质量判定模拟</h2><button class="link" onclick="states=[\'OK\',\'OK\',\'OK\'];render()">重置</button></div>'+params.map((v,i)=>'<div class="station"><div class="symbol">'+icon([3,10,9][i],22)+'</div><div><b>'+v+'</b><small>'+['S1 · 叶轮表面','S2 · 安装孔径','S3 · 运行异响'][i]+'</small></div><select aria-label="'+v+'" class="push" onchange="states['+i+']=this.value;update()">'+Object.keys(options).map(k=>'<option value="'+k+'" '+(states[i]==k?'selected':'')+'>'+options[k]+'</option>').join('')+'</select></div>').join('')+'<div id="result" aria-live="polite"></div><button class="link" onclick="go(7);openRules=true">查看判定规则与接口 →</button></section></div>'+flow()+'<div class="card"><div class="line"><h2>数据资产概览</h2><button class="link" onclick="go(5)">查看数据台账 →</button></div><p class="sub">公开教学数据 · 每项按独立任务统计</p><br>'+metrics(-1)+'</div>'}
-function flow(){return '<section class="card"><div class="line"><h2>生产与质检流程</h2><button class="link" onclick="go(2)">完整泳道图 →</button></div><div class="flow">'+['原料入厂','加工清洗','外观检测','尺寸测量','装配绑定','声学检测','分流判定','质量追溯'].map((v,i)=>'<button onclick="stepInfo('+i+')"><span>'+icon([1,11,3,10,6,9,8,5][i],25)+'</span>'+v+'</button>').join('<b>→</b>')+'</div></section>'}
-function stepInfo(i){let t=tables(1)[0];show(t[i+1][0],t[0].slice(1).map((a,j)=>'<p><b>'+a+'</b><br>'+t[i+1][j+1]+'</p>').join('')+'<button class="btn primary" onclick="modal.close();go(2)">查看完整流程</button>')}
-const assets=[['DeepPCB',1500,'组',[792,208,500],'以配对组为单位。检查 640 × 640 模板和测试图、类别号及检测框坐标。'],['MVTec 螺丝',480,'张',[252,68,160],'另有 119 张掩膜，仅用于像素级评测。验证集只包含正常样本。'],['叶轮铸件',7348,'张',[5292,1277,715,64],'排除与测试集完全相同的 64 条训练记录，保留测试集。另有 1,300 张未增强图片单独归档。'],['MIMII Pump',4205,'条',[2949,400,856],'含 456 条异常录音，全部保留在测试集。读取完整目录，抽查首条 WAV 文件。'],['MIMII DUE',4209,'条',[3009,0,1200],'测试集按工况拆分，源域与目标域各 600 条。读取完整目录，抽查首条 WAV 文件。']];
-let asset=0;
-function metrics(n){return '<div class="metrics">'+assets.map(([v,c,u],i)=>'<button class="metric '+(i==n?'on':'')+'" onclick="asset='+i+';if(page==5){render()}else go(5)"><small>D0'+(i+1)+' · '+v+'</small><strong>'+c.toLocaleString()+' <small>'+u+'</small></strong></button>').join('')+'</div>'}
-function data(){let [name,sum,u,arr,desc]=assets[asset],cs=['#2466dd','#55c3ba','#8099cf','#e9ad48'];return metrics(asset)+'<section class="card"><div class="line"><h2>'+name+' · 数据划分</h2><span class="pill">V1 冻结方案</span></div><div class="bar">'+arr.map((x,i)=>'<i style="background:'+cs[i]+';width:'+100*x/sum+'%"></i>').join('')+'</div><div class="row">'+arr.map((x,i)=>'<span><span class="dot" style="background:'+cs[i]+'"></span>'+['训练','验证','测试','排除'][i]+' '+x+u+'</span>').join('')+'</div><p class="sub" style="margin-top:12px">'+desc+'</p></section>'+article(5)+article(6)}
-
-
-
-let tab=0,openRules=false;
-function searchRows(){let q=document.getElementById('query').value.trim().toLowerCase(),count=0;for(let s of app.querySelectorAll('section.body')){let total=0;for(let t of s.querySelectorAll('.scroll')){let n=0;for(let r of t.querySelectorAll('tbody tr')){r.hidden=!r.textContent.toLowerCase().includes(q);if(!r.hidden)n++}t.classList.toggle('hide',!n);if(t.previousElementSibling?.tagName=='H3')t.previousElementSibling.classList.toggle('hide',!n);total+=n}count+=total;s.classList.toggle('hide',!total)}matches.textContent=count?'匹配 '+count+' 项':'没有匹配项，请更换关键词'}
-function search(){return '<div class="tools"><input id="query" placeholder="搜索名称、设备或关键词" oninput="searchRows()"><button class="btn" onclick="query.value=\'\';searchRows()">清空</button><small id="matches"></small></div>'}
-function tabs(labels){return '<div class="tools">'+labels.map((v,i)=>'<button class="chip '+(tab==i?'on':'')+'" onclick="tab='+i+';render()">'+v+'</button>').join('')+'</div>'}
-function calc(){let v=document.getElementById('mm').value,x=Number(v);document.getElementById('reading').textContent=!v||x<=0?'请输入正数':(x>=19.96&&x<=20.04?'OK · 区间在公差内':x<19.94||x>20.06?'NG · 区间完全越界':'REVIEW · 边界复测')+'　['+(x-.01).toFixed(3)+', '+(x+.01).toFixed(3)+'] mm'}
-function api(){return '<section class="card interactive"><h2>POST /v1/decide · 请求预览</h2><p class="sub">来自首页的模拟输入，仅执行浏览器内的判定逻辑。</p><pre>'+JSON.stringify({run_id:'DEMO-01',events:states.flatMap((status,i)=>status=='MISSING'?[]:[{station_id:'S'+(i+1),run_id:'DEMO-01',status}])},null,2)+'</pre><b>返回结果　'+decide(states)+'</b>　<button class="link" onclick="go(0)">调整工位状态 →</button></section>'}
-function tests(){let examples=[[['OK','OK','OK'],'OK'],[['OK','OK','MISSING'],'REVIEW'],[['INVALID','OK','OK'],'REVIEW'],[['REVIEW','OK','OK'],'REVIEW'],[['NG','OK','MISSING'],'NG'],[['OK','OK','OK'],'409']];let rows=examples.map(([states,want],i)=>{let ids=i==5?['A','B','A']:['A','A','A'];let got=new Set(ids).size>1?'409':decide(states);return [i==5?'串件 A / B / A':states.join(' · '),want,got,want==got?'通过':'失败']});document.getElementById('cases').innerHTML=table([['输入','预期','实际','结果'],...rows])+'<b>'+rows.filter(r=>r[3]=='通过').length+' / 6 通过</b>　仅覆盖前端规则，未连接 PLC。'}
-function content(){switch(page){case 0:return home();case 1:return article(0);case 2:return flow()+article(1);case 3:return tabs(['全部缺陷','外观与未知','尺寸与声音'])+search()+(tab!=2?article(2):'')+(tab!=1?article(3):'');case 4:return '<section class="card interactive"><h2>孔径公差试算</h2><p class="sub">示例规格 20.000 ± 0.050 mm，保护带半宽 0.010 mm</p><br><div class="row"><label>实测值 <input type="number" step=".001" id="mm" value="20.080" oninput="calc()" style="width:115px"> mm</label><b id="reading"></b></div></section>'+search()+article(4);case 5:return data();case 6:return article(7);case 7:return tabs(['业务与模型','Schema 与接口','模拟请求'])+[article(8),article(9),api()][tab];case 8:return '<div class="card interactive"><div class="line"><h2>T08 · 判定逻辑自测</h2><button class="btn primary" onclick="tests()">运行 6 个用例</button></div><div id="cases" class="sub">在本地验证全合格、缺站、信号无效、待复检、NG 伴缺站和串件。</div></div>'+search()+article(10)+article(11)}}
-function render(){document.getElementById('nav').innerHTML=names.map((v,i)=>(i==1?'<label>业务分析</label>':i==4?'<label>技术设计</label>':i==7?'<label>工程规格</label>':'')+'<button class="'+(page==i?'on':'')+'" onclick="go('+i+')">'+icon(i)+v+'</button>').join('');crumb.textContent=names[page];app.innerHTML='<div class="line top"><div><h1>'+titles[page]+'</h1><p class="sub">'+subtitles[page]+'</p></div>'+(page==0?'<button class="btn primary" onclick="go(1)">查看产品解构　→</button>':'<button class="btn" onclick="window.print()">打印本页</button>')+'</div>'+content()+'<footer>工单 01　·　工业产品多模态智能质检与未知缺陷诊断系统　 /　教学演示</footer>';if(page==0){pick(selected);update()}if(page==4)calc()}
-function route(){page=/^#p[0-8]$/.test(location.hash)?Number(location.hash.slice(2)):0;tab=page==7&&openRules?1:0;openRules=false;render();window.scrollTo(0,0)}
-document.addEventListener('click',e=>{if(!e.target.closest('aside,#menu'))side.classList.remove('show')});window.onhashchange=route;route()
-</script></html>
-
+let tab = 0,
+  openRules = false;
+function searchRows() {
+  let q = document.getElementById("query").value.trim().toLowerCase(),
+    count = 0;
+  for (let s of app.querySelectorAll("section.body")) {
+    let total = 0;
+    for (let t of s.querySelectorAll(".scroll")) {
+      let n = 0;
+      for (let r of t.querySelectorAll("tbody tr")) {
+        r.hidden = !r.textContent.toLowerCase().includes(q);
+        if (!r.hidden) n++;
+      }
+      t.classList.toggle("hide", !n);
+      if (t.previousElementSibling?.tagName == "H3")
+        t.previousElementSibling.classList.toggle("hide", !n);
+      total += n;
+    }
+    count += total;
+    s.classList.toggle("hide", !total);
+  }
+  matches.textContent = count
+    ? "匹配 " + count + " 项"
+    : "没有匹配项，请更换关键词";
+}
+function search() {
+  return '<div class="tools"><input id="query" placeholder="搜索名称、设备或关键词" oninput="searchRows()"><button class="btn" onclick="query.value=\'\';searchRows()">清空</button><small id="matches"></small></div>';
+}
+function tabs(labels) {
+  return (
+    '<div class="tools">' +
+    labels
+      .map(
+        (v, i) =>
+          '<button class="chip ' +
+          (tab == i ? "on" : "") +
+          '" onclick="tab=' +
+          i +
+          ';render()">' +
+          v +
+          "</button>",
+      )
+      .join("") +
+    "</div>"
+  );
+}
+function calc() {
+  let v = document.getElementById("mm").value,
+    x = Number(v);
+  document.getElementById("reading").textContent =
+    !v || x <= 0
+      ? "请输入正数"
+      : (x >= 19.96 && x <= 20.04
+          ? "OK · 区间在公差内"
+          : x < 19.94 || x > 20.06
+            ? "NG · 区间完全越界"
+            : "REVIEW · 边界复测") +
+        "　[" +
+        (x - 0.01).toFixed(3) +
+        ", " +
+        (x + 0.01).toFixed(3) +
+        "] mm";
+}
+function api() {
+  return (
+    '<section class="card interactive"><h2>POST /v1/decide · 请求预览</h2><p class="sub">来自首页的模拟输入，仅执行浏览器内的判定逻辑。</p><pre>' +
+    JSON.stringify(
+      {
+        run_id: "DEMO-01",
+        events: states.flatMap((status, i) =>
+          status == "MISSING"
+            ? []
+            : [{ station_id: "S" + (i + 1), run_id: "DEMO-01", status }],
+        ),
+      },
+      null,
+      2,
+    ) +
+    "</pre><b>返回结果　" +
+    decide(states) +
+    '</b>　<button class="link" onclick="go(0)">调整工位状态 →</button></section>'
+  );
+}
+function tests() {
+  let examples = [
+    [["OK", "OK", "OK"], "OK"],
+    [["OK", "OK", "MISSING"], "REVIEW"],
+    [["INVALID", "OK", "OK"], "REVIEW"],
+    [["REVIEW", "OK", "OK"], "REVIEW"],
+    [["NG", "OK", "MISSING"], "NG"],
+    [["OK", "OK", "OK"], "409"],
+  ];
+  let rows = examples.map(([states, want], i) => {
+    let ids = i == 5 ? ["A", "B", "A"] : ["A", "A", "A"];
+    let got = new Set(ids).size > 1 ? "409" : decide(states);
+    return [
+      i == 5 ? "串件 A / B / A" : states.join(" · "),
+      want,
+      got,
+      want == got ? "通过" : "失败",
+    ];
+  });
+  document.getElementById("cases").innerHTML =
+    table([["输入", "预期", "实际", "结果"], ...rows]) +
+    "<b>" +
+    rows.filter((r) => r[3] == "通过").length +
+    " / 6 通过</b>　仅覆盖前端规则，未连接 PLC。";
+}
+function content() {
+  switch (page) {
+    case 0:
+      return home();
+    case 1:
+      return article(0);
+    case 2:
+      return flow() + article(1);
+    case 3:
+      return (
+        tabs(["全部缺陷", "外观与未知", "尺寸与声音"]) +
+        search() +
+        (tab != 2 ? article(2) : "") +
+        (tab != 1 ? article(3) : "")
+      );
+    case 4:
+      return (
+        '<section class="card interactive"><h2>孔径公差试算</h2><p class="sub">示例规格 20.000 ± 0.050 mm，保护带半宽 0.010 mm</p><br><div class="row"><label>实测值 <input type="number" step=".001" id="mm" value="20.080" oninput="calc()" style="width:115px"> mm</label><b id="reading"></b></div></section>' +
+        search() +
+        article(4)
+      );
+    case 5:
+      return data();
+    case 6:
+      return article(7);
+    case 7:
+      return (
+        tabs(["业务与模型", "Schema 与接口", "模拟请求"]) +
+        [article(8), article(9), api()][tab]
+      );
+    case 8:
+      return (
+        '<div class="card interactive"><div class="line"><h2>T08 · 判定逻辑自测</h2><button class="btn primary" onclick="tests()">运行 6 个用例</button></div><div id="cases" class="sub">在本地验证全合格、缺站、信号无效、待复检、NG 伴缺站和串件。</div></div>' +
+        search() +
+        article(10) +
+        article(11)
+      );
+  }
+}
+function render() {
+  document.getElementById("nav").innerHTML = names
+    .map(
+      (v, i) =>
+        (i == 1
+          ? "<label>业务分析</label>"
+          : i == 4
+            ? "<label>技术设计</label>"
+            : i == 7
+              ? "<label>工程规格</label>"
+              : "") +
+        '<button class="' +
+        (page == i ? "on" : "") +
+        '" onclick="go(' +
+        i +
+        ')">' +
+        icon(i) +
+        v +
+        "</button>",
+    )
+    .join("");
+  crumb.textContent = names[page];
+  app.innerHTML =
+    '<div class="line top"><div><h1>' +
+    titles[page] +
+    '</h1><p class="sub">' +
+    subtitles[page] +
+    "</p></div>" +
+    (page == 0
+      ? '<button class="btn primary" onclick="go(1)">查看产品解构　→</button>'
+      : '<button class="btn" onclick="window.print()">打印本页</button>') +
+    "</div>" +
+    content() +
+    "<footer>工单 01　·　工业产品多模态智能质检与未知缺陷诊断系统　 /　教学演示</footer>";
+  if (page == 0) {
+    pick(selected);
+    update();
+  }
+  if (page == 4) calc();
+}
+function route() {
+  page = /^#p[0-8]$/.test(location.hash) ? Number(location.hash.slice(2)) : 0;
+  tab = page == 7 && openRules ? 1 : 0;
+  openRules = false;
+  render();
+  window.scrollTo(0, 0);
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest("aside,#menu")) side.classList.remove("show");
+});
+window.onhashchange = route;
+route();
+  </script>
+</html>

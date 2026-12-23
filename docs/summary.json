@@ -1,0 +1,55 @@
+{
+  "boxes": {
+    "test": {
+      "1": 659,
+      "2": 478,
+      "3": 586,
+      "4": 483,
+      "5": 464,
+      "6": 470
+    },
+    "trainval": {
+      "1": 1283,
+      "2": 1028,
+      "3": 1379,
+      "4": 1142,
+      "5": 1010,
+      "6": 1031
+    }
+  },
+  "counts": {
+    "D01/test": 500,
+    "D01/train": 792,
+    "D01/val": 208,
+    "D02/ground_truth": 119,
+    "D02/test": 160,
+    "D02/train": 252,
+    "D02/val": 68,
+    "D03/archive": 1300,
+    "D03/exclude": 64,
+    "D03/test": 715,
+    "D03/train": 5292,
+    "D03/val": 1277,
+    "D04/test": 856,
+    "D04/train": 2949,
+    "D04/val": 400,
+    "D05/source_test": 600,
+    "D05/target_test": 600,
+    "D05/train": 3009
+  },
+  "first_wav": {
+    "D04": {
+      "channels": 8,
+      "frames": 160000,
+      "hz": 16000,
+      "sample_bytes": 2
+    },
+    "D05": {
+      "channels": 1,
+      "frames": 160000,
+      "hz": 16000,
+      "sample_bytes": 2
+    }
+  },
+  "sha256": "d692b9bf11afde7dc5de4c8126cb1a41e10f0c75576d9f4b393b8719d14cf698"
+}
